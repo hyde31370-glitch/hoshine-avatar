@@ -1846,6 +1846,7 @@ function bodyPart(L) {
 // 腕のレイヤー（path が「腕/」）は L.arm = { side: 'R'|'L', seg: 'upper'|'lower'|'hand', g: 手の形 }。左（L）は R の絵を左右反転して使う。
 // 角度は、絵のままの向き（だらんと下ろした腕）からの回り（ラジアン、画面で時計回りが +）。R は画面の左の腕
 const ARMS = model.arms || null;
+const WRIST_MAX = 30;   // 手首の曲がりの上限（度）。人の手首は、正面から見て ±30° ほど
 const HAND_KINDS = ['relax', 'open', 'peace', 'fist', 'point', 'thumb'];
 const arm = {};
 if (ARMS) for (const sd of ['R', 'L']) {
@@ -1880,7 +1881,7 @@ function setArmPose(sd, name) {
   if (!ARMS) return;
   const A = arm[sd], P = ARM_POSES[name] || ARM_POSES.down, s = outSign(sd);
   armCtl[sd] = name;
-  A.t1 = P.a1 * DEG * s; A.t2 = P.a2 * DEG * s; A.t3 = P.a3 * DEG * s; A.gT = P.g; A.topT = P.top || 0; A.wave = P.wave || 0; A.f1T = P.f1 || 1; A.f2T = P.f2 || 1;
+  A.t1 = P.a1 * DEG * s; A.t2 = P.a2 * DEG * s; A.t3 = clamp(P.a3, -WRIST_MAX, WRIST_MAX) * DEG * s; A.gT = P.g; A.topT = P.top || 0; A.wave = P.wave || 0; A.f1T = P.f1 || 1; A.f2T = P.f2 || 1;
 }
 function armSolveIK(A, sd, T) {   // 2 本の骨で、手首を T へ。ひじは下（重力の側）、迷うときは体の外側へ。肩は人の動く範囲だけ回す
   const so = outSign(sd), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -1908,11 +1909,11 @@ function armUpdate(time, dt) {
     const A = arm[sd];
     bodyT(A.S[0], A.S[1], A.Sn);
     if (armCtl.ik[sd] && mode !== 'camera' && !armCtl.keep) { armCtl.ik[sd] = null; armCtl.dir[sd] = null; setArmPose(sd, 'down'); }
-    if (armCtl.ik[sd]) { armSolveIK(A, sd, armCtl.ik[sd]); A.topT = 1; if (armCtl.dir[sd] !== null) { const w = (a) => Math.atan2(Math.sin(a), Math.cos(a)); A.t3 = clamp(w(armCtl.dir[sd] - A.d2 - (body.roll + A.a1 + A.a2)), -1.4, 1.4); } }
+    if (armCtl.ik[sd]) { armSolveIK(A, sd, armCtl.ik[sd]); A.topT = 1; if (armCtl.dir[sd] !== null) { const w = (a) => Math.atan2(Math.sin(a), Math.cos(a)); A.t3 = clamp(w(armCtl.dir[sd] - A.d2 - (body.roll + A.a1 + A.a2)), -WRIST_MAX * DEG, WRIST_MAX * DEG); } }
     // 下ろした腕は、体の揺れに少し遅れて振れる（振り子）。上げた腕は、手を小さく振る
     let w1 = 0, w3 = 0;
     if (armCtl[sd] === 'down' && !armCtl.ik[sd]) w1 = -body.sv * 0.0016 * USER.sway + Math.sin(time * 0.0011 + (sd === 'R' ? 0 : 2)) * 0.018 * USER.body;
-    if (A.wave) w3 = Math.sin(time * 0.012) * 0.38;
+    if (A.wave) w3 = Math.sin(time * 0.012) * 0.3;
     const om = TAU * 2.4, dmp = 0.72, nS = Math.max(1, Math.ceil(dt / 0.008)), h = dt / nS;
     for (let i = 0; i < nS && dt > 1e-5; i++) {
       A.v1 += (om * om * (A.t1 + w1 - A.a1) - 2 * dmp * om * A.v1) * h; A.a1 += A.v1 * h;
