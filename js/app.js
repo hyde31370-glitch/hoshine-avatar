@@ -2815,8 +2815,8 @@ function gazeStep(g, key, dt) {
 // Webカメラ（MediaPipe Face Landmarker）。同梱の vendor/mediapipe/ から、押したときに 1 回だけ読み込む（ネットは使わない。
 // 版を替えるときは、vendor/mediapipe/ の中身と SHASUMS256.txt、THIRD_PARTY_NOTICES.md も替える）
 const MP_VER = '0.10.14';
-const MP_DIR = new URL(`../vendor/mediapipe/tasks-vision/${MP_VER}/`, (document.currentScript && document.currentScript.src || location.href)).href.replace(/\?.*$/, '');
-const MP_MODEL = new URL('../vendor/mediapipe/face_landmarker/float16/1/face_landmarker.task', (document.currentScript && document.currentScript.src || location.href)).href.replace(/\?.*$/, '');
+const MP_DIR = new URL(`vendor/mediapipe/tasks-vision/${MP_VER}/`, location.href).href.replace(/\?.*$/, '');
+const MP_MODEL = new URL('vendor/mediapipe/face_landmarker/float16/1/face_landmarker.task', location.href).href.replace(/\?.*$/, '');
 let landmarker = null, camReady = false, camStarting = false, lastVideoTime = -1;
 async function startCamera() {
   if (camReady) { status('カメラで追従中'); return; }
