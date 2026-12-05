@@ -221,6 +221,8 @@ function setupKeyShapes(env) {
         }
       }
       K[nm] = { nm, L, xa: k.xa, xb: k.xb, U, Lo, N, open: !!k.open, cols, uu, mesh: makeMesh(new Float32Array(nv * 2), uv, new Uint16Array(idx)), tex: makeTexture(L.img), wg: 0, wi: 0 };
+      // fix: 絵（テクスチャ）はそのまま、置く位置だけ直す（口を鼻の下の中央へ、左右対称・水平に）
+      if (k.fix && k.fix.U && k.fix.U.length === N) Object.assign(K[nm], { xa: k.fix.xa, xb: k.fix.xb, U: Float32Array.from(k.fix.U), Lo: Float32Array.from(k.fix.Lo) });
       names.push(nm);
     }
     if (!K.closed) return null;
@@ -1872,29 +1874,40 @@ const ARM_POSES = {
   cheek: { a1: -4, a2: -168, a3: 28, g: 'relax', top: 1, f1: 0.7, f2: 0.9 },
   hip:   { a1: 40, a2: -100, a3: 20, g: 'fist' },
 };
-const armCtl = { R: 'down', L: 'down', ik: { R: null, L: null }, dir: { R: null, L: null }, seen: { R: 0, L: 0 } };   // ik: カメラで追う手首の目標（絵の座標）。null なら姿勢の目標
+const armCtl = { R: 'down', L: 'down', ik: { R: null, L: null }, dir: { R: null, L: null }, seen: { R: 0, L: 0 } };
+window.__hoshineArm = { armCtl, arm, setArmPose };   // 確認用   // ik: カメラで追う手首の目標（絵の座標）。null なら姿勢の目標
 function setArmPose(sd, name) {
   if (!ARMS) return;
   const A = arm[sd], P = ARM_POSES[name] || ARM_POSES.down, s = outSign(sd);
   armCtl[sd] = name;
   A.t1 = P.a1 * DEG * s; A.t2 = P.a2 * DEG * s; A.t3 = P.a3 * DEG * s; A.gT = P.g; A.topT = P.top || 0; A.wave = P.wave || 0; A.f1T = P.f1 || 1; A.f2T = P.f2 || 1;
 }
-function armSolveIK(A, sd, T) {   // 2 本の骨で、手首を T へ。ひじは体の外側へ
+function armSolveIK(A, sd, T) {   // 2 本の骨で、手首を T へ。ひじは下（重力の側）、迷うときは体の外側へ。肩は人の動く範囲だけ回す
+  const so = outSign(sd), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  const l1 = A.l1 * A.f1, l2 = A.l2 * A.f2;
   const dx = T[0] - A.Sn[0], dy = T[1] - A.Sn[1];
-  const d = clamp(Math.hypot(dx, dy), Math.abs(A.l1 - A.l2) + 1, A.l1 + A.l2 - 1);
-  const base = Math.atan2(dy, dx), c = clamp((A.l1 * A.l1 + d * d - A.l2 * A.l2) / (2 * A.l1 * d), -1, 1);
-  const th1 = base + outSign(sd) * Math.acos(c);
-  const ex = A.Sn[0] + Math.cos(th1) * A.l1, ey = A.Sn[1] + Math.sin(th1) * A.l1;
+  const d = clamp(Math.hypot(dx, dy), Math.abs(l1 - l2) + 1, l1 + l2 - 1);
+  const base = Math.atan2(dy, dx), c = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), ac = Math.acos(c);
+  let best = null;
+  for (const sgn of [1, -1]) {
+    const th = base + sgn * ac, ex = Math.cos(th) * l1, ey = Math.sin(th) * l1;
+    const score = ey + 0.8 * (-so) * ex;   // 下ほど・外ほど良い（R は画面の左が外）
+    if (!best || score > best.s) best = { s: score, th };
+  }
+  // 上腕の回り（外へ +）を、内へ 35°〜外へ 160° に収める
+  let a1 = wrap(best.th - A.d1 - body.roll) * so;
+  a1 = clamp(a1, -35 * DEG, 160 * DEG);
+  const th1 = A.d1 + body.roll + a1 * so;
+  const ex = A.Sn[0] + Math.cos(th1) * l1, ey = A.Sn[1] + Math.sin(th1) * l1;
   const th2 = Math.atan2(T[1] - ey, T[0] - ex);
-  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-  A.t1 = wrap(th1 - A.d1 - body.roll); A.t2 = wrap(th2 - th1 - (A.d2 - A.d1));
+  A.t1 = a1 * so; A.t2 = A.a2 + wrap(th2 - th1 - (A.d2 - A.d1) - A.a2);
 }
 function armUpdate(time, dt) {
   if (!ARMS) return;
   for (const sd of ['R', 'L']) {
     const A = arm[sd];
     bodyT(A.S[0], A.S[1], A.Sn);
-    if (armCtl.ik[sd] && mode !== 'camera') { armCtl.ik[sd] = null; armCtl.dir[sd] = null; setArmPose(sd, 'down'); }
+    if (armCtl.ik[sd] && mode !== 'camera' && !armCtl.keep) { armCtl.ik[sd] = null; armCtl.dir[sd] = null; setArmPose(sd, 'down'); }
     if (armCtl.ik[sd]) { armSolveIK(A, sd, armCtl.ik[sd]); A.topT = 1; if (armCtl.dir[sd] !== null) { const w = (a) => Math.atan2(Math.sin(a), Math.cos(a)); A.t3 = clamp(w(armCtl.dir[sd] - A.d2 - (body.roll + A.a1 + A.a2)), -1.4, 1.4); } }
     // 下ろした腕は、体の揺れに少し遅れて振れる（振り子）。上げた腕は、手を小さく振る
     let w1 = 0, w3 = 0;
@@ -3043,19 +3056,20 @@ function trackHands(cam, time, fl) {
   const fw = Math.hypot(sx(fl[234].x) - sx(fl[454].x), (fl[234].y - fl[454].y) * H);
   if (fw < 10) return;
   const hr = handLm.detectForVideo(cam, time + 0.5);
-  const now = time / 1000, k = 620 / fw;
+  const now = time / 1000, k = 560 / fw;
   const fx0 = HX + pose.ox, fy0 = 700 + pose.oy;   // キャラの顔のまん中（ほほの高さ）
   for (const h of hr.landmarks || []) {
     const P = (i) => [sx(h[i].x), h[i].y * H];
     const w0 = P(0), sd = w0[0] < fcx ? 'R' : 'L';
-    armCtl.ik[sd] = [fx0 + (w0[0] - fcx) * k, fy0 + (w0[1] - fcy) * k];
+    const tx = clamp(fx0 + (w0[0] - fcx) * k, HX - 1300, HX + 1300), ty = clamp(fy0 + (w0[1] - fcy) * k, -200, 3200), o = armCtl.ik[sd];
+    armCtl.ik[sd] = o ? [o[0] + (tx - o[0]) * 0.55, o[1] + (ty - o[1]) * 0.55] : [tx, ty];   // 手の検出のぶれを、少しならす
     const m9 = P(9); armCtl.dir[sd] = Math.atan2(m9[1] - w0[1], m9[0] - w0[0]);
     const d = (a, b) => { const A = P(a), B = P(b); return Math.hypot(A[0] - B[0], A[1] - B[1]); };
     const ext = (tip, pip) => d(tip, 0) > d(pip, 0) * 1.12;
     const fi = [ext(8, 6), ext(12, 10), ext(16, 14), ext(20, 18)], th = d(4, 5) > d(0, 9) * 0.55;
     const n = fi.filter(Boolean).length;
     const g = n >= 4 ? 'open' : fi[0] && fi[1] && !fi[2] ? 'peace' : fi[0] && n === 1 ? 'point' : n === 0 ? (th ? 'thumb' : 'fist') : 'open';
-    arm[sd].gT = g; armCtl.seen[sd] = now;
+    arm[sd].gT = g; arm[sd].f1T = arm[sd].f2T = 1; arm[sd].wave = 0; arm[sd].t3 = arm[sd].t3 || 0; armCtl.seen[sd] = now;
   }
   for (const sd of ['R', 'L']) if (armCtl.ik[sd] && now - armCtl.seen[sd] > 0.5) { armCtl.ik[sd] = null; armCtl.dir[sd] = null; setArmPose(sd, 'down'); }
 }
