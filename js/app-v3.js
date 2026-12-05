@@ -568,9 +568,9 @@ for (const t of TUNE) tune[t.key] = t.def;
 // 使う人の好み（操作パネルの「好みに合わせる」）。キャラの初期値（髪の揺れ・揺れ物の大きさ・体の動き・瞳の動き）に掛ける倍率。
 // 1 なら、キャラを作った人が決めた動きのまま（キャラの初期値とは別に、モデルごとにブラウザへ保存する）
 const USER_ITEMS = [
-  { key: 'sway', label: '髪と飾りの揺れ', min: 0, max: 1.5, def: 1, step: 0.05 },
-  { key: 'body', label: '体の動き（呼吸・ゆれ）', min: 0, max: 1.5, def: 1, step: 0.05 },
-  { key: 'puru', label: '瞳のぷるん', min: 0, max: 1.5, def: 1, step: 0.05 },
+  { key: 'sway', label: '髪と飾りの揺れ', min: 0, max: 1.8, def: 1.25, step: 0.05 },
+  { key: 'body', label: '体の動き（呼吸・ゆれ）', min: 0, max: 1.8, def: 1.35, step: 0.05 },
+  { key: 'puru', label: '瞳のぷるん', min: 0, max: 1.8, def: 1.2, step: 0.05 },
 ];
 const USER = {}; for (const u of USER_ITEMS) USER[u.key] = u.def;
 // URL の set=（JSON）で、調整の値をまとめて渡せる（「OBS 用の URL をコピー」が作る。ブラウザに保存した値より優先）
@@ -951,7 +951,7 @@ function bodyT(x, y, out) {
   const cr = Math.cos(body.roll), sr = Math.sin(body.roll);
   // 体の左右ひねり歪み（tw）や強い斜めシアーは入れず、ごく軽い平行追従＋剛体回転＋呼吸の上下のみ
   // ※ body.sway 自体は stepPhys のアクセサリー揺れ駆動のため維持する
-  const sx = body.sway * 0.18 * Math.min(k, 1);
+  const sx = body.sway * 0.85 * Math.min(k, 1) + body.tw * 260 * Math.min(k, 1);
   out[0] = 1500 + dx * cr - dy * sr + sx + dx * 0.003 * body.breath * k;
   out[1] = BODY_BOTTOM + dx * sr + dy * cr - body.breath * 6 * k - body.act * Math.min(k, 1) - body.sh * Math.min(Math.abs(dx) / 600, 1.0) * Math.min(k, 1) * 0.5;
 }
@@ -2659,7 +2659,7 @@ function render(time, dt) {
   body.sh = idle ? (breath * 0.5 + 0.5) * 3.2 * bm : 0;
   body.hb = idle ? Math.sin(bp - 0.5 * bm1 + 0.45 * bm1 * Math.sin(bp - 0.5 * bm1)) * USER.body : 0;   // 頭は、体より少し遅れて上下する
   // 体は、頭の動きに少し遅れてついてくる（ばね。少し行きすぎてから落ち着く）
-  const swayT = F.bodyX * 46 + F.yaw * 0.55 + (idle ? Math.sin(time * 0.0007) * 4 * USER.body : 0), rollT = F.roll * DEG * 0.12 + F.bodyX * 0.02;
+  const swayT = F.bodyX * 46 + F.yaw * 0.55 + (idle ? (Math.sin(time * 0.0007) * 9 + Math.sin(time * 0.00163 + 0.7) * 4) * USER.body : 0), rollT = F.roll * DEG * 0.24 + F.bodyX * 0.035 + (idle ? (Math.sin(time * 0.00052) * 0.012 + Math.sin(time * 0.00131 + 1.3) * 0.006) * USER.body : 0);
   const twT = Math.sin((F.yaw / 30) * tune.yawMax * DEG) * 0.1 * bm;
   if (body.sx === null || bm <= 0) { body.sx = swayT; body.rx = rollT; body.tw = twT; body.sv = body.rv = body.tv = 0; }
   else if (dt > 1e-5) {
@@ -3138,7 +3138,7 @@ function runDemo(time) {
   const G = act.g;
   if (G.nod) { const g = G.nod.v, x = (t - G.nod.t0) / g.per; if (x < g.n) { const k = (0.5 - 0.5 * Math.cos(TAU * x)) * Math.pow(0.7, Math.floor(x)); pitch -= g.amp * k; by -= 0.3 * g.amp * k; } }
   if (G.shake) { const g = G.shake.v, x = (t - G.shake.t0) / g.per; if (x < g.n) yaw += g.amp * Math.sin(TAU * x) * (1 - x / g.n); }
-  if (G.hop) { const x = (t - G.hop.t0) / 0.3, a = G.hop.v; if (x < 1) { by += 16 * a * Math.sin(Math.PI * x); pitch += 8 * a * Math.sin(Math.PI * x); } else if (x < 1.7) by += 5 * a * Math.sin(Math.PI * (x - 1) / 0.7); }
+  if (G.hop) { const x = (t - G.hop.t0) / 0.3, a = G.hop.v; if (x < 1) { by += 26 * a * Math.sin(Math.PI * x); pitch += 8 * a * Math.sin(Math.PI * x); } else if (x < 1.7) by += 5 * a * Math.sin(Math.PI * (x - 1) / 0.7); }
   if (G.laugh) { const d = G.laugh.v, x = (t - G.laugh.t0) / d; if (x < 1) { const e = sstep(0, 0.12, x) * (1 - sstep(0.6, 1, x)), w = Math.sin(TAU * 4.4 * (t - G.laugh.t0)); by += 6 * e * Math.abs(w); pitch += e * (10 + 4 * w); roll += 1.5 * e * Math.sin(TAU * 1.1 * (t - G.laugh.t0)); } }
   if (G.spin) { const d = G.spin.v, u = t - G.spin.t0; if (u < d) { const e = sstep(0, 0.4, u) * (1 - sstep(d - 0.5, d, u)), ph = TAU * 0.85 * u; yaw += 11 * e * Math.sin(ph); pitch += 12 * e * Math.cos(ph); roll += 8 * e * Math.sin(ph + 1.1); gx = -0.35 * e * Math.sin(ph * 1.7); gy = 0.3 * e * Math.cos(ph * 1.7); } }
   for (const k of ['yaw', 'pitch', 'roll']) { const v = k === 'yaw' ? yaw : k === 'pitch' ? pitch : roll, P = P_OF[k]; target[k] = cur[k] = clamp(v, P.min, P.max); }
@@ -3284,7 +3284,7 @@ const saveUser = () => { try { const o = Object.assign({ phys: {} }, USER); for 
 {
   const root = $('#p_feel');
   root.insertAdjacentHTML('beforeend', '<h3>動きの好み</h3>');
-  const PRESETS = [['おちついた', { sway: 0.5, body: 0.6, puru: 0.6 }], ['ふつう', { sway: 1, body: 1, puru: 1 }], ['元気', { sway: 1.5, body: 1.4, puru: 1.4 }]];
+  const PRESETS = [['おちついた', { sway: 0.7, body: 0.8, puru: 0.7 }], ['ふつう', { sway: 1.25, body: 1.35, puru: 1.2 }], ['元気', { sway: 1.7, body: 1.8, puru: 1.6 }]];
   const row = document.createElement('div'); row.className = 'row'; row.id = 'presets'; row.style.marginBottom = '6px'; root.appendChild(row);
   const mark = () => { for (const b of row.querySelectorAll('button[data-i]')) b.classList.toggle('on', USER_ITEMS.every((u) => Math.abs(USER[u.key] - PRESETS[+b.dataset.i][1][u.key]) < 0.005)); };
   const setAll = (o) => { for (const u of USER_ITEMS) { USER[u.key] = o[u.key]; u.input.value = o[u.key]; u.show(); } saveUser(); mark(); };
