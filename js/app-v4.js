@@ -476,90 +476,90 @@ const DEG = Math.PI / 180;
 // ---- パラメータ ------------------------------------------------------------
 // R / L は PSD の名前どおり「キャラクターから見て」。R が画面の左側に映る
 const PARAMS = [
-  { key: 'yaw', label: '顔の左右', min: -30, max: 30, def: 0, k: 9 },
-  { key: 'pitch', label: '顔の上下', min: -25, max: 25, def: 0, k: 9 },
-  { key: 'roll', label: '顔のかしげ', min: -45, max: 45, def: 0, k: 9 },   // ±25 が「かしげの上限」（tune.rollMax）。手で動かすときは、それより外まで動かせる
-  { key: 'bodyX', label: '体の左右', min: -1, max: 1, def: 0, k: 5 },
+  { key: 'yaw', label: '臉左右', min: -30, max: 30, def: 0, k: 9 },
+  { key: 'pitch', label: '臉上下', min: -25, max: 25, def: 0, k: 9 },
+  { key: 'roll', label: '歪頭', min: -45, max: 45, def: 0, k: 9 },   // ±25 が「かしげの上限」（tune.rollMax）。手で動かすときは、それより外まで動かせる
+  { key: 'bodyX', label: '身體左右', min: -1, max: 1, def: 0, k: 5 },
   { key: 'eyeR', label: '右目（画面左）', min: 0, max: 1.2, def: 1, k: 45 },
   { key: 'eyeL', label: '左目（画面右）', min: 0, max: 1.2, def: 1, k: 45 },
-  { key: 'eyeSmile', label: '笑い目', min: 0, max: 1, def: 0, k: 18 },
+  { key: 'eyeSmile', label: '笑眼', min: 0, max: 1, def: 0, k: 18 },
   { key: 'gazeX', label: '視線 左右', min: -1, max: 1, def: 0, k: 24 },
   { key: 'gazeY', label: '視線 上下', min: -1, max: 1, def: 0, k: 24 },
-  { key: 'browY', label: '眉の上下', min: -1, max: 1, def: 0, k: 16 },
-  { key: 'browAngle', label: '眉の角度', min: -1, max: 1, def: 0, k: 16 },
-  { key: 'browShow', label: '眉を髪の上に', min: 0, max: 1, def: 0, k: 12 },
+  { key: 'browY', label: '眉毛上下', min: -1, max: 1, def: 0, k: 16 },
+  { key: 'browAngle', label: '眉毛角度', min: -1, max: 1, def: 0, k: 16 },
+  { key: 'browShow', label: '眉毛顯示在頭髮上', min: 0, max: 1, def: 0, k: 12 },
   // キーの形で動く目（model.json の keyEye）・顔の全部を動かす表情で使う値（無いモデルでは、眉の形とほほの赤み・瞳の大きさだけ効く）
-  { key: 'eyeTilt', label: '目の傾き（困り − / にらみ +）', min: -1, max: 1, def: 0, k: 18 },
+  { key: 'eyeTilt', label: '眼角傾斜（困擾 − / 瞪 +）', min: -1, max: 1, def: 0, k: 18 },
   { key: 'eyeJito', label: 'ジト目', min: 0, max: 1, def: 0, k: 18 },
   { key: 'eyeShut', label: 'ぎゅっと閉じる', min: 0, max: 1, def: 0, k: 18 },
-  { key: 'irisSize', label: '瞳の大きさ', min: -1, max: 1, def: 0, k: 18 },
+  { key: 'irisSize', label: '瞳孔大小', min: -1, max: 1, def: 0, k: 18 },
   { key: 'cheek', label: 'ほほの赤み', min: 0, max: 1, def: 0, k: 10 },
-  { key: 'browForm', label: '眉の形（山なり +）', min: -1, max: 1, def: 0, k: 16 },
-  { key: 'mouthOpen', label: '口の開き', min: 0, max: 1, def: 0, k: 32 },
-  { key: 'mouthForm', label: '口の形', min: -1, max: 1, def: 0, k: 16 },
-  { key: 'mouthWidth', label: '口の幅', min: 0.4, max: 1.3, def: 1, k: 20 },
+  { key: 'browForm', label: '眉形（拱形 +）', min: -1, max: 1, def: 0, k: 16 },
+  { key: 'mouthOpen', label: '張嘴', min: 0, max: 1, def: 0, k: 32 },
+  { key: 'mouthForm', label: '嘴形', min: -1, max: 1, def: 0, k: 16 },
+  { key: 'mouthWidth', label: '嘴寬', min: 0.4, max: 1.3, def: 1, k: 20 },
   // 口の形 2（model.json の mouthVector.style が 2 のモデルで効く）
-  { key: 'mouthRound', label: '口のすぼめ', min: 0, max: 1, def: 0, k: 22 },
-  { key: 'mouthTeeth', label: '歯を見せる', min: 0, max: 1, def: 0, k: 22 },
-  { key: 'mouthWave', label: '口の線の波', min: 0, max: 1, def: 0, k: 14 },
+  { key: 'mouthRound', label: '嘟嘴', min: 0, max: 1, def: 0, k: 22 },
+  { key: 'mouthTeeth', label: '露牙齒', min: 0, max: 1, def: 0, k: 22 },
+  { key: 'mouthWave', label: '嘴線波浪', min: 0, max: 1, def: 0, k: 14 },
   { key: 'mouthFang', label: '八重歯', min: 0, max: 1, def: 0, k: 14 },          // 開いた口の、上の線から下がる小さな牙（画面右側）
-  { key: 'mouthTongue', label: '舌を出す', min: 0, max: 1, def: 0, k: 14 },      // 閉じた口の線の下に、舌の先を出す（てへ）
-  { key: 'mouthY', label: '口の上下の位置', min: -1, max: 1, def: 0, k: 22 },
-  { key: 'mouthTop', label: '口の上の線の反り', min: -1, max: 1, def: 0, k: 22 },
-  { key: 'mouthPoint', label: '口の下のとがり', min: 0, max: 1, def: 0, k: 22 },
-  { key: 'mouthLift', label: '口の開く向き（上へ）', min: 0, max: 1, def: 0.15, k: 22 },
+  { key: 'mouthTongue', label: '吐舌頭', min: 0, max: 1, def: 0, k: 14 },      // 閉じた口の線の下に、舌の先を出す（てへ）
+  { key: 'mouthY', label: '嘴的上下位置', min: -1, max: 1, def: 0, k: 22 },
+  { key: 'mouthTop', label: '上唇線弧度', min: -1, max: 1, def: 0, k: 22 },
+  { key: 'mouthPoint', label: '下唇尖度', min: 0, max: 1, def: 0, k: 22 },
+  { key: 'mouthLift', label: '張嘴方向（往上）', min: 0, max: 1, def: 0.15, k: 22 },
 ];
 const TUNE = [
   // 可動域。スライダーやマウス・カメラをいっぱいに振ったとき、実際に何度まで回すか。
   // 左右 41°・上 13°・下 30°まで振ると崩れるので、9 方向のボタンで見ながら決めた値を既定にしている。
   // モデルごとの値は model.json の tune で置き換える
-  { key: 'yawMax', label: '左右の上限(°)', min: 5, max: 33, def: 20, step: 0.5 },
-  { key: 'upMax', label: '上向きの上限(°)', min: 0, max: 16, def: 5, step: 0.5 },
-  { key: 'downMax', label: '下向きの上限(°)', min: 0, max: 31, def: 5, step: 0.5 },
-  { key: 'rollMax', label: 'かしげの上限(°)', min: 0, max: 25, def: 18, step: 0.5 },
-  { key: 'depth', label: '顔の奥行き', min: 0.5, max: 1.3, def: 1 },
-  { key: 'sway', label: '髪の揺れやすさ', min: 0, max: 2.5, def: 1.5 },
+  { key: 'yawMax', label: '左右轉頭上限(°)', min: 5, max: 33, def: 20, step: 0.5 },
+  { key: 'upMax', label: '抬頭上限(°)', min: 0, max: 16, def: 5, step: 0.5 },
+  { key: 'downMax', label: '低頭上限(°)', min: 0, max: 31, def: 5, step: 0.5 },
+  { key: 'rollMax', label: '歪頭上限(°)', min: 0, max: 25, def: 18, step: 0.5 },
+  { key: 'depth', label: '臉部立體深度', min: 0.5, max: 1.3, def: 1 },
+  { key: 'sway', label: '頭髮擺動程度', min: 0, max: 2.5, def: 1.5 },
   // 横を向いたとき、鼻と口を「立体の上にある物」らしく動かす強さ（0 で前と同じ。位置を余分にずらし、奥の側を詰めて手前の側を伸ばす）
-  { key: 'solid', label: '鼻と口の立体感', min: 0, max: 2, def: 1 },
+  { key: 'solid', label: '鼻子與嘴的立體感', min: 0, max: 2, def: 1 },
   // 上下を向いたとき、鼻と口を、目と同じ奥行きで動かす（0 で前と同じ = 鼻と口だけ、目より大きく上下に滑る）。
   // 上下の上限を大きくしたモデル（上 16°・下 28°など）で、斜めを向くと鼻が奥の目や口にぶつかるのを防ぐ。makeGroup の opt.fit
-  { key: 'faceFit', label: '上下の向きで、鼻と口を目と一緒に動かす', min: 0, max: 1, def: 0 },
+  { key: 'faceFit', label: '抬頭低頭時，鼻子和嘴跟眼睛一起動', min: 0, max: 1, def: 0 },
   // 横を向いたとき、口の左右の伸び縮みを、顔の丸みのぶんだけにする（0 で前と同じ = 手前の側を大きく伸ばし、奥の側を大きく詰める）。
   // 左右の上限を大きくしたモデル（30°など）で、口の底が向いた側へ突き出て、あごがしゃくれたように見えるのを防ぐ。makeGroup の opt.round
-  { key: 'mouthFit', label: '横向きで、口の形を左右に崩さない', min: 0, max: 1, def: 0 },
+  { key: 'mouthFit', label: '側臉時嘴形左右不變形', min: 0, max: 1, def: 0 },
   // 下を向いたとき、口を小さくする（上から見下ろすぶん。0 で前と同じ）。大きさ = 1 − この値 × sin(下向きの角度)。makeGroup の opt.mouthPitch
-  { key: 'mouthDownSize', label: '下向きで、口を小さくする', min: 0, max: 3, def: 0 },
+  { key: 'mouthDownSize', label: '低頭時嘴變小', min: 0, max: 3, def: 0 },
   // 上下を向いたとき、口を顔の丸みに沿って曲げる（0 で前と同じ）。下向きで口角が上がり（∪ が強まる）、上向きで口角が下がる
-  { key: 'mouthPitchBend', label: '上下の向きで、口を顔の丸みに沿って曲げる', min: 0, max: 2, def: 0 },
+  { key: 'mouthPitchBend', label: '抬頭低頭時，嘴沿臉的弧度彎曲', min: 0, max: 2, def: 0 },
   // 横を向いたとき、目と眉を、あご先と同じだけ動かす（0 で前と同じ = 目が、あご・口・鼻より遅れて、顔の下半分が前へ突き出て見える）。
   // ねらい: 左右いっぱいでも、あご先が、両目のまん中の真下にある。makeGroup の opt.xz
-  { key: 'eyeFit', label: '横向きで、目と眉を、あご先に合わせて動かす', min: 0, max: 1.3, def: 0 },
+  { key: 'eyeFit', label: '側臉時眼睛眉毛跟下巴對齊移動', min: 0, max: 1.3, def: 0 },
   // 斜めを向いたとき、顔の中心線を傾ける（0 で前と同じ = 上下を向いても、左右の位置が変わらない）。
   // 下を向くと目が先へ、上を向くとあご先が先へ出る（頭を、立体として回したときの動き）。あご先の高さを支点に、頭の全体（髪・帽子も）を横へずらす。tiltT
-  { key: 'headTilt', label: '斜めで、顔の中心線を傾ける', min: 0, max: 1.6, def: 0 },
+  { key: 'headTilt', label: '斜角時臉部中線傾斜', min: 0, max: 1.6, def: 0 },
   // 下を向いたとき、ほほの輪郭を、目と一緒に下げる（0 で前と同じ = 輪郭のいちばん広い所は動かず、目だけが、あごへ向かって細くなる所まで滑り下りる。
   // 目の大きいキャラでは、白目の外の端が、輪郭の外へ出る）。斜め下では、奥のほほの輪郭を、向きに応じて、さらに下げて、少しふくらませる
   // （奥の輪郭は、頭の横ではなく、ほほの前の面でできる）。あご先と、頭のてっぺんは、動かさない。surfMap の Z0D2
-  { key: 'faceDown', label: '下向きで、ほほの輪郭を、目と一緒に下げる', min: 0, max: 1.5, def: 0 },
+  { key: 'faceDown', label: '低頭時，臉頰輪廓跟眼睛一起下移', min: 0, max: 1.5, def: 0 },
   // 振り向いたとき、髪が取り残されて流れる強さ（0 で前と同じ。前の髪と後ろ髪は逆向きに流れる）
-  { key: 'turn', label: '振り向きの髪の流れ', min: 0, max: 2, def: 1 },
+  { key: 'turn', label: '轉頭時頭髮甩動', min: 0, max: 2, def: 1 },
   // 動きの味付け（どれも 0 で前と同じ）
-  { key: 'strand', label: '髪の房ごとのばらつき', min: 0, max: 2, def: 1 },       // 左右の横髪・後ろ髪の左右が、少しずつ違う速さ・大きさで揺れる
+  { key: 'strand', label: '每束頭髮的差異', min: 0, max: 2, def: 1 },       // 左右の横髪・後ろ髪の左右が、少しずつ違う速さ・大きさで揺れる
   // 毛束ごとに分けた髪（model.json の hairLocks）のふわふわ感。毛先の束ごとの遅れ・左右へ伝わる遅れ・上下に弾んだときの広がり・待機中のそよぎ（0 で、髪の全体が 1 つのしなりで動く）
-  { key: 'fluff', label: '毛束のふわふわ', min: 0, max: 2.5, def: 1 },
-  { key: 'exprLive', label: '表情の切り替わりのはずみ', min: 0, max: 2, def: 1 },  // 目 → まゆ → 口角の順に、少し行きすぎてから落ち着く
-  { key: 'link', label: 'まゆ・下まぶたの連動', min: 0, max: 2, def: 1 },          // 視線・まばたき・口に、まゆと下まぶたがついて動く
+  { key: 'fluff', label: '髮束蓬鬆感', min: 0, max: 2.5, def: 1 },
+  { key: 'exprLive', label: '切換表情的彈性', min: 0, max: 2, def: 1 },  // 目 → まゆ → 口角の順に、少し行きすぎてから落ち着く
+  { key: 'link', label: '眉毛・下眼瞼連動', min: 0, max: 2, def: 1 },          // 視線・まばたき・口に、まゆと下まぶたがついて動く
   // まゆが、目の開きについて「はずんで」動く（ねらい: 目を閉じると下がり、見開くと上がる。ばねで行きすぎて戻る）。0 で前と同じ（遅れずについていくだけ）
-  { key: 'browBounce', label: 'まゆのはずみ（目の開きについて）', min: 0, max: 2, def: 0 },
-  { key: 'bodyMove', label: '体の動き（呼吸・遅れ・ひねり）', min: 0, max: 2, def: 1 },
-  { key: 'lash', label: 'まつげの張り出し（横向きで、奥の目尻のまつげが輪郭の外へ出る）', min: 0, max: 1.5, def: 0 },   // 0 で無し（まつげも目と一緒に縮む）
+  { key: 'browBounce', label: '眉毛彈跳（跟著眼睛開合）', min: 0, max: 2, def: 0 },
+  { key: 'bodyMove', label: '身體動態（呼吸・延遲・扭轉）', min: 0, max: 2, def: 1 },
+  { key: 'lash', label: '睫毛外伸（側臉時，遠側眼尾睫毛伸出輪廓）', min: 0, max: 1.5, def: 0 },   // 0 で無し（まつげも目と一緒に縮む）
 ];
 // 瞳の動き。まばたきのあとのぷるん・うるみ（ゆらめき）・視線のはずみの強さ（0 で無し、1 が標準）
 const EYE_TUNE = [
-  { key: 'puru', label: '瞳のぷるん', min: 0, max: 2, def: 1 },
-  { key: 'lens', label: '瞳の中のふくらみ', min: 0, max: 2, def: 1 },
-  { key: 'shimmer', label: '瞳のうるみ', min: 0, max: 2, def: 1 },
-  { key: 'gazeBounce', label: '視線のはずみ', min: 0, max: 2, def: 1 },
+  { key: 'puru', label: '瞳孔 Q 彈', min: 0, max: 2, def: 1 },
+  { key: 'lens', label: '瞳孔內鼓起', min: 0, max: 2, def: 1 },
+  { key: 'shimmer', label: '瞳孔水潤', min: 0, max: 2, def: 1 },
+  { key: 'gazeBounce', label: '視線彈跳', min: 0, max: 2, def: 1 },
 ];
 const target = {}, cur = {}, tune = {}, eyeTune = {};
 for (const t of EYE_TUNE) eyeTune[t.key] = t.def;
@@ -568,9 +568,9 @@ for (const t of TUNE) tune[t.key] = t.def;
 // 使う人の好み（操作パネルの「好みに合わせる」）。キャラの初期値（髪の揺れ・揺れ物の大きさ・体の動き・瞳の動き）に掛ける倍率。
 // 1 なら、キャラを作った人が決めた動きのまま（キャラの初期値とは別に、モデルごとにブラウザへ保存する）
 const USER_ITEMS = [
-  { key: 'sway', label: '髪と飾りの揺れ', min: 0, max: 1.8, def: 1.25, step: 0.05 },
-  { key: 'body', label: '体の動き（呼吸・ゆれ）', min: 0, max: 1.8, def: 1.35, step: 0.05 },
-  { key: 'puru', label: '瞳のぷるん', min: 0, max: 1.8, def: 1.2, step: 0.05 },
+  { key: 'sway', label: '頭髮與飾品擺動', min: 0, max: 1.8, def: 1.25, step: 0.05 },
+  { key: 'body', label: '身體動態（呼吸・搖擺）', min: 0, max: 1.8, def: 1.35, step: 0.05 },
+  { key: 'puru', label: '瞳孔 Q 彈', min: 0, max: 1.8, def: 1.2, step: 0.05 },
 ];
 const USER = {}; for (const u of USER_ITEMS) USER[u.key] = u.def;
 // URL の set=（JSON）で、調整の値をまとめて渡せる（「OBS 用の URL をコピー」が作る。ブラウザに保存した値より優先）
@@ -597,6 +597,10 @@ const EXPR = {
   'ω': { mouthWave: 1, mouthForm: 0.12 },
   'てへ': { diffs: ['赤面'], mouthTongue: 1, mouthForm: 0.28, browAngle: -0.3 },
 };
+// 表情名の表示（中文）。内部のキーは日本語のまま
+const EXPR_ZH = { '通常': '一般', 'にこ': '微笑', '笑顔': '大笑', '閉じ目': '閉眼', '怒り': '生氣', '蔑む': '鄙視', '青ざめ': '臉發青', '照れ': '害羞',
+  'ハート': '愛心眼', 'キラキラ': '閃亮眼', 'ぐるぐる': '暈眩', '闇': '黑化', 'ω': 'ω嘴', 'てへ': '吐舌', 'びっくり': '驚訝', '困り': '困擾', 'ウインク': '眨眼',
+  'ジト目': '白眼', 'わーい': '耶～', 'にしし': '嘻嘻', 'にやり': '壞笑', 'ぽかん': '呆住', 'ぎゅっと閉じる': '緊閉眼', 'しいたけ': '星星眼' };
 const EX_KEYS = ['eyeSmile', 'eyeNarrow', 'browY', 'browAngle', 'browShow', 'mouthOpen', 'mouthForm', 'mouthWave', 'mouthTongue', 'eyeTilt', 'eyeJito', 'eyeShut', 'irisSize', 'cheek', 'browForm'];
 const ex = { eyeMul: 1, mouthWidth: 1, eyeMulR: 1, eyeMulL: 1 };
 for (const k of EX_KEYS) ex[k] = 0;
@@ -614,7 +618,12 @@ const IRIS_DIFF = /ハート|しいたけ|ぐるぐる|闇|黒/;
 
 let mode = q.get('mode') || 'demo';
 let mirror = true;
-const status = (t) => { $('#status').textContent = t; const o = document.getElementById('msg'); if (o) o.textContent = t; };
+let msgTimer = 0;
+const status = (t) => {
+  $('#status').textContent = t; const o = document.getElementById('msg'); if (!o) return;
+  o.textContent = t; o.style.transition = 'opacity .6s'; o.style.opacity = t ? 1 : 0;
+  clearTimeout(msgTimer); if (t && !/錯誤|無法|失敗/.test(t)) msgTimer = setTimeout(() => { o.style.opacity = 0; }, 3500);
+};
 
 // ---- 読み込み --------------------------------------------------------------
 // モデルの名前。URL の ?model=名前 で切り替える（models/<名前>/ を読む。既定は kurage02）
@@ -659,11 +668,11 @@ const byName = {};
 for (const L of LAYERS) byName[L.name] = L;
 // 網頁版：手機・平板用半解析度貼圖（iOS 的 WebGL 記憶體較小，全尺寸會畫不出來）
 const LOWRES = q.get('hires') !== '1' && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 1100));
-status('画像を読み込み中…');
+status('圖片載入中…');
 await Promise.all(LAYERS.map((L) => new Promise((resolve, reject) => {
   const im = new Image();
   im.onload = () => { L.img = im; resolve(); };
-  im.onerror = () => reject(new Error('画像を読み込めません: ' + L.src));
+  im.onerror = () => reject(new Error('圖片無法載入：' + L.src));
   im.src = MODEL_DIR + (LOWRES ? '/parts_half/' : '/parts/') + L.src;
 })));
 // PSD のクリッピング（服の影はシャツの形で切る）は、動きが同じなので読み込み時に焼き込む
@@ -683,7 +692,7 @@ bakeClip(byName['カーディガン影L'], byName['シャツ']);
 // ---- WebGL -----------------------------------------------------------------
 const view = $('#view');
 const gl = view.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true });
-if (!gl) { status('WebGL2 が使えません'); throw new Error('no webgl2'); }
+if (!gl) { status('這個瀏覽器不支援 WebGL2'); throw new Error('no webgl2'); }
 const prog = (() => {
   const sh = (type, src) => {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -944,9 +953,20 @@ function headPose(out) {
   out[1] = PIV[1] + rx * pose.sr + ry * pose.cr + pose.oy;
 }
 // 体。下端（腰）を支点に、絵を歪ませず穏やかな剛体回転と呼吸の上下だけで自然に動かす
-const BODY_BOTTOM = model.yMax;
+const BODY_BOTTOM = model.hipY || model.yMax;
+const BODY_SPAN = model.hipY ? model.hipY - 1160 : 1200;   // 体の動きの「効き」が 1 になる長さ（首のあたりで 1）
+const LEG_FADE = 700;   // 腰より下（スカート・脚）は、下へ行くほど体の回りを受けず、足はその場に立つ
 function bodyT(x, y, out) {
-  const k = clamp((BODY_BOTTOM - y) / 1200, 0, 1.3);
+  if (model.hipY && y > BODY_BOTTOM) {
+    bodyT0(x, y, out);
+    const w = 1 - sstep(BODY_BOTTOM, BODY_BOTTOM + LEG_FADE, y);
+    out[0] = lerp(x, out[0], w); out[1] = lerp(y, out[1], w);
+    return;
+  }
+  bodyT0(x, y, out);
+}
+function bodyT0(x, y, out) {
+  const k = clamp((BODY_BOTTOM - y) / BODY_SPAN, 0, 1.3);
   const dx = x - 1500, dy = y - BODY_BOTTOM;
   const cr = Math.cos(body.roll), sr = Math.sin(body.roll);
   // 体の左右ひねり歪み（tw）や強い斜めシアーは入れず、ごく軽い平行追従＋剛体回転＋呼吸の上下のみ
@@ -1557,9 +1577,9 @@ const PHYS_DEF = {
 // 揺れ物の全体に一次の変換として掛ける（makeFrame）。点ごとに頭の面へ沿わせないので、硬い物（ヘッドホン・アンテナ・ピアス）の形が曲がらない。
 // 振り子の spec.stiff: true は、弧に曲げず、まっすぐのまま振れる（鎖・ピアス）
 const PHYS_SLIDERS = [
-  { key: 'gain', label: '大きさ', min: 0, max: 3 },
-  { key: 'k', label: '速さ', min: 15, max: 300 },
-  { key: 'c', label: '止まりやすさ', min: 0.5, max: 25 },
+  { key: 'gain', label: '大小', min: 0, max: 3 },
+  { key: 'k', label: '速度', min: 15, max: 300 },
+  { key: 'c', label: '停止靈敏度', min: 0.5, max: 25 },
 ];
 const PHYS = [], PHYS_BY_ID = {}, PHYS_BY_LAYER = {};
 for (const spec of model.physics || []) {
@@ -1753,7 +1773,7 @@ function eyePart(L, key) {
   } else if (/^(閉じ目|笑い目)/.test(n)) {
     p.lashFree = true;
     // 清書した閉じ目。位置は動かさない（閉じる途中のわずかな間だけ、上から下りてくる）
-    const sm = n.startsWith('笑い目');
+    const sm = n.startsWith('笑眼');
     p.deform = (x, y, out) => e.group.apply(e.lashX(x), y - Math.min(e.open, 0.3) * e.H * 0.5, out);
     p.alpha = () => e.cb * (e.hasSmile ? (sm ? e.smile : 1 - e.smile) : 1);
   } else {
@@ -1763,7 +1783,7 @@ function eyePart(L, key) {
       p.deform = (x, y, out) => e.group.apply(e.lashX(x), y + e.lineDy(x) * follow, out);
     } else p.deform = (x, y, out) => e.group.apply(x, y + e.lidDy(x, y), out);
     if (n.startsWith('白目影')) p.sel2 = sel;
-    if (n.startsWith('アイラインハイライト')) p.alpha = () => sstep(0.55, 0.9, e.open);
+    if (n.startsWith('眼線高光')) p.alpha = () => sstep(0.55, 0.9, e.open);
     if (/下まつげ|くま/.test(n)) p.alpha = () => sstep(0.3, 1, e.lowOpen) * (1 - e.smile * 0.6);
     // 奥を向いた側の目は幅が詰まるので、閉じたときは目尻のはね（外側のまつげ）を薄くする。重なって黒い塊に見えるのを防ぐ
     if (/^まつげ2|^アイライン下/.test(n)) {
@@ -1817,6 +1837,106 @@ function bodyPart(L) {
     } };
   }
   return { cell: 60, deform: bodyT };
+}
+
+// ==== 腕と手（ほしね拡張）=====================================================
+// model.json の arms: { R: { S, E, W }（肩・ひじ・手首の、絵の中の位置）, cx（左右反転の中心）, hip（腰の高さ）}
+// 腕のレイヤー（path が「腕/」）は L.arm = { side: 'R'|'L', seg: 'upper'|'lower'|'hand', g: 手の形 }。左（L）は R の絵を左右反転して使う。
+// 角度は、絵のままの向き（だらんと下ろした腕）からの回り（ラジアン、画面で時計回りが +）。R は画面の左の腕
+const ARMS = model.arms || null;
+const HAND_KINDS = ['relax', 'open', 'peace', 'fist', 'point', 'thumb'];
+const arm = {};
+if (ARMS) for (const sd of ['R', 'L']) {
+  const m = sd === 'L' ? (p) => [2 * ARMS.cx - p[0], p[1]] : (p) => p.slice();
+  const S = m(ARMS.R.S), E = m(ARMS.R.E), W = m(ARMS.R.W);
+  arm[sd] = {
+    S, E, W, l1: Math.hypot(E[0] - S[0], E[1] - S[1]), l2: Math.hypot(W[0] - E[0], W[1] - E[1]),
+    d1: Math.atan2(E[1] - S[1], E[0] - S[0]), d2: Math.atan2(W[1] - E[1], W[0] - E[0]),   // 絵のままの、上腕・前腕の向き
+    a1: 0, a2: 0, a3: 0, v1: 0, v2: 0, v3: 0, t1: 0, t2: 0, t3: 0,                        // 今の回り・速さ・目標
+    g: {}, gT: 'relax', top: 0, topT: 0, wave: 0, f1: 1, f2: 1, f1T: 1, f2T: 1,
+    Sn: [0, 0], En: [0, 0], Wn: [0, 0], th1: 0, th2: 0, th3: 0,
+  };
+  for (const k of HAND_KINDS) arm[sd].g[k] = k === 'relax' ? 1 : 0;
+}
+// 体の外側へ曲がるのを +（R は画面左なので、外 = 時計回り = +。L は逆）
+const outSign = (sd) => (sd === 'R' ? 1 : -1);
+// 姿勢の目標（上腕・前腕の「絵のままからの回り」、度。外向きが +）と手の形
+// f1・f2: 上腕・前腕の見かけの長さ（ひじを前へ出すと、正面からは短く見える）
+const ARM_POSES = {
+  down:  { a1: 0, a2: 0, a3: 0, g: 'relax' },
+  wave:  { a1: 30, a2: 160, a3: 0, g: 'open', wave: 1, top: 1, f1: 0.9 },
+  peace: { a1: 24, a2: 168, a3: -8, g: 'peace', top: 1, f1: 0.55 },
+  thumb: { a1: 10, a2: -120, a3: -45, g: 'thumb', top: 1, f1: 0.62, f2: 0.85 },
+  point: { a1: 22, a2: -140, a3: -30, g: 'point', top: 1, f1: 0.6, f2: 0.8 },
+  fist:  { a1: 25, a2: 150, a3: 0, g: 'fist', top: 1, f1: 0.85 },
+  cheek: { a1: -4, a2: -168, a3: 28, g: 'relax', top: 1, f1: 0.7, f2: 0.9 },
+  hip:   { a1: 40, a2: -100, a3: 20, g: 'fist' },
+};
+const armCtl = { R: 'down', L: 'down', ik: { R: null, L: null }, dir: { R: null, L: null }, seen: { R: 0, L: 0 } };   // ik: カメラで追う手首の目標（絵の座標）。null なら姿勢の目標
+function setArmPose(sd, name) {
+  if (!ARMS) return;
+  const A = arm[sd], P = ARM_POSES[name] || ARM_POSES.down, s = outSign(sd);
+  armCtl[sd] = name;
+  A.t1 = P.a1 * DEG * s; A.t2 = P.a2 * DEG * s; A.t3 = P.a3 * DEG * s; A.gT = P.g; A.topT = P.top || 0; A.wave = P.wave || 0; A.f1T = P.f1 || 1; A.f2T = P.f2 || 1;
+}
+function armSolveIK(A, sd, T) {   // 2 本の骨で、手首を T へ。ひじは体の外側へ
+  const dx = T[0] - A.Sn[0], dy = T[1] - A.Sn[1];
+  const d = clamp(Math.hypot(dx, dy), Math.abs(A.l1 - A.l2) + 1, A.l1 + A.l2 - 1);
+  const base = Math.atan2(dy, dx), c = clamp((A.l1 * A.l1 + d * d - A.l2 * A.l2) / (2 * A.l1 * d), -1, 1);
+  const th1 = base + outSign(sd) * Math.acos(c);
+  const ex = A.Sn[0] + Math.cos(th1) * A.l1, ey = A.Sn[1] + Math.sin(th1) * A.l1;
+  const th2 = Math.atan2(T[1] - ey, T[0] - ex);
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  A.t1 = wrap(th1 - A.d1 - body.roll); A.t2 = wrap(th2 - th1 - (A.d2 - A.d1));
+}
+function armUpdate(time, dt) {
+  if (!ARMS) return;
+  for (const sd of ['R', 'L']) {
+    const A = arm[sd];
+    bodyT(A.S[0], A.S[1], A.Sn);
+    if (armCtl.ik[sd] && mode !== 'camera') { armCtl.ik[sd] = null; armCtl.dir[sd] = null; setArmPose(sd, 'down'); }
+    if (armCtl.ik[sd]) { armSolveIK(A, sd, armCtl.ik[sd]); A.topT = 1; if (armCtl.dir[sd] !== null) { const w = (a) => Math.atan2(Math.sin(a), Math.cos(a)); A.t3 = clamp(w(armCtl.dir[sd] - A.d2 - (body.roll + A.a1 + A.a2)), -1.4, 1.4); } }
+    // 下ろした腕は、体の揺れに少し遅れて振れる（振り子）。上げた腕は、手を小さく振る
+    let w1 = 0, w3 = 0;
+    if (armCtl[sd] === 'down' && !armCtl.ik[sd]) w1 = -body.sv * 0.0016 * USER.sway + Math.sin(time * 0.0011 + (sd === 'R' ? 0 : 2)) * 0.018 * USER.body;
+    if (A.wave) w3 = Math.sin(time * 0.012) * 0.38;
+    const om = TAU * 2.4, dmp = 0.72, nS = Math.max(1, Math.ceil(dt / 0.008)), h = dt / nS;
+    for (let i = 0; i < nS && dt > 1e-5; i++) {
+      A.v1 += (om * om * (A.t1 + w1 - A.a1) - 2 * dmp * om * A.v1) * h; A.a1 += A.v1 * h;
+      A.v2 += (om * om * (A.t2 - A.a2) - 2 * dmp * om * A.v2) * h; A.a2 += A.v2 * h;
+      A.v3 += (om * om * 1.6 * (A.t3 + w3 - A.a3) - 2 * dmp * om * A.v3) * h; A.a3 += A.v3 * h;
+    }
+    const kf = 1 - Math.exp(-dt * 22);
+    for (const k of HAND_KINDS) A.g[k] += ((k === A.gT ? 1 : 0) - A.g[k]) * kf;
+    A.top += (A.topT - A.top) * (1 - Math.exp(-dt * 10));
+    const kfo = 1 - Math.exp(-dt * 9); A.f1 += (A.f1T - A.f1) * kfo; A.f2 += (A.f2T - A.f2) * kfo;
+    A.th1 = body.roll + A.a1; A.th2 = A.th1 + A.a2; A.th3 = A.th2 + A.a3;
+    const c1 = Math.cos(A.th1), s1 = Math.sin(A.th1), ex = (A.E[0] - A.S[0]) * A.f1, ey = (A.E[1] - A.S[1]) * A.f1;
+    A.En[0] = A.Sn[0] + ex * c1 - ey * s1; A.En[1] = A.Sn[1] + ex * s1 + ey * c1;
+    const c2 = Math.cos(A.th2), s2 = Math.sin(A.th2), wx = (A.W[0] - A.E[0]) * A.f2, wy = (A.W[1] - A.E[1]) * A.f2;
+    A.Wn[0] = A.En[0] + wx * c2 - wy * s2; A.Wn[1] = A.En[1] + wx * s2 + wy * c2;
+  }
+}
+function armPart(L) {
+  const a = L.arm, A = arm[a.side];
+  if (!A) return null;
+  // 骨の向き d に沿って f 倍に縮めてから回す（P0 は骨の付け根）
+  const rot = (P0, Pn, th, d, f) => (x, y, out) => {
+    let dx = x - P0[0], dy = y - P0[1];
+    if (d !== undefined) { const ux = Math.cos(d), uy = Math.sin(d), al = Math.max(dx * ux + dy * uy, 0), k = (f() - 1) * al; dx += ux * k; dy += uy * k; }
+    const c = Math.cos(th()), s = Math.sin(th());
+    out[0] = Pn[0] + dx * c - dy * s; out[1] = Pn[1] + dx * s + dy * c;
+  };
+  let deform;
+  if (a.seg === 'upper') deform = rot(A.S, A.Sn, () => A.th1, A.d1, () => A.f1);
+  else if (a.seg === 'lower') deform = rot(A.E, A.En, () => A.th2, A.d2, () => A.f2);
+  else {   // 手: 絵の手首 L.wrist、指先は真上（-90°）。前腕の向き（d2 + 回り）へ合わせる
+    const W0 = L.wrist;
+    deform = rot(W0, A.Wn, () => A.th3 + A.d2 + Math.PI / 2);
+  }
+  const p = { cell: a.seg === 'hand' ? 40 : 60, deform };
+  if (a.seg === 'hand') p.alpha = () => A.g[a.g] > 0.004 ? A.g[a.g] : 0;
+  return p;
 }
 
 // 耳（ピアスの板も、付け根で同じ動きを使う）
@@ -1900,6 +2020,7 @@ function eyeFollowPart(sel) {
   } };
 }
 function classify(L) {
+  if (L.path.startsWith('腕/')) return armPart(L);
   const n = L.name, path = L.path;
   if (PHYS_BY_LAYER[n]) return physPart(L, PHYS_BY_LAYER[n]);
   // model.json の eyeAttach（レイヤーの名前の一覧。書かなければ、無し = 前と同じ）: 肌の絵から分けた、目のすぐ下の印（ほほの斜線・点）。
@@ -2478,6 +2599,7 @@ function addPart(L) {
   if (!p) return null;
   p.L = L;
   p.mesh = gridMesh(L, p.cell);
+  if (L.flip) { const m = p.mesh; for (let k = 0; k < m.n; k++) m.uv[k * 2] = 1 - m.uv[k * 2]; gl.bindBuffer(gl.ARRAY_BUFFER, m.ub); gl.bufferSubData(gl.ARRAY_BUFFER, 0, m.uv); }
   p.tex = makeTexture(L.img);
   p.alpha = p.alpha || one;
   p.sel1 = p.sel1 || NONE; p.sel2 = p.sel2 || NONE;
@@ -2512,6 +2634,8 @@ function addPart(L) {
   if (lashOver > 0) for (const k of ['R', 'L']) if (eyes[k].ke) draws.push({ keyEye: k, over: lashOver });
   // 眉は髪の上にも重ねて描ける（怒り・蔑むで、眉の角度が、髪に隠れずに見えるように）
   for (const p of browParts) draws.push({ p, alpha: () => F.browShow * 0.92, tint: Array.isArray(model.browTint) ? model.browTint : null });
+  // 上げた腕（前腕と手）は、髪と顔の上にも重ねる
+  for (const p of parts) if (p.L.arm && p.L.arm.seg !== 'upper') { const A = arm[p.L.arm.side]; draws.push({ p, alpha: () => A.top * p.alpha() }); }
 }
 const pFace = parts.find((p) => p.L.name === '輪郭ベース');
 const pWhiteR = parts.find((p) => p.L.name === '白目R'), pWhiteL = parts.find((p) => p.L.name === '白目L');
@@ -2578,15 +2702,29 @@ if (!q.get('zoom') && innerWidth < innerHeight) { const asp = innerWidth / inner
   const saveView = () => { if (!fixedView) try { localStorage.setItem(VKEY, JSON.stringify(VIEW)); } catch (e) { /* 保存できなくても動作は続ける */ } };
   const upp = () => (2 * VIEW.half) / innerHeight;          // 画面の 1 ピクセルが、モデルの座標でいくつか
   let drag = null;
+  const pts = new Map(); let pinch = null;   // 2 本指でつまんで大きさを変える（スマホ）
   view.style.cursor = 'grab'; view.style.touchAction = 'none';
-  view.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY }; view.setPointerCapture(e.pointerId); view.style.cursor = 'grabbing'; });
+  view.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return; pts.set(e.pointerId, [e.clientX, e.clientY]); view.setPointerCapture(e.pointerId);
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), half: VIEW.half }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY }; view.style.cursor = 'grabbing';
+  });
   view.addEventListener('pointermove', (e) => {
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && pts.size >= 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const mx = (a[0] + b[0]) / 2 - innerWidth / 2, my = (a[1] + b[1]) / 2 - innerHeight / 2, k0 = upp();
+      const wx = VIEW.cx + mx * k0, wy = VIEW.cy + my * k0;
+      VIEW.half = clamp(pinch.half * pinch.d / Math.max(d, 10), 60, 6000);
+      const k1 = upp(); VIEW.cx = wx - mx * k1; VIEW.cy = wy - my * k1;
+      return;
+    }
     if (!drag) return;
     const k = upp();
     VIEW.cx -= (e.clientX - drag.x) * k; VIEW.cy -= (e.clientY - drag.y) * k;
     drag.x = e.clientX; drag.y = e.clientY;
   });
-  const end = () => { if (drag) { drag = null; view.style.cursor = 'grab'; saveView(); } };
+  const end = (e) => { pts.delete(e.pointerId); if (pinch && pts.size < 2) { pinch = null; saveView(); } if (drag) { drag = null; view.style.cursor = 'grab'; saveView(); } };
   view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
   view.addEventListener('wheel', (e) => {
     e.preventDefault();
@@ -2601,6 +2739,13 @@ if (!q.get('zoom') && innerWidth < innerHeight) { const asp = innerWidth / inner
   view.addEventListener('dblclick', resetView);
   const rb = $('#viewreset');
   if (rb) rb.addEventListener('click', resetView);
+  // 全身のモデル（model.json の fullView）: 「全身」「上半身」で切り替え
+  const fv = model.fullView, fb = $('#viewfull'), ub = $('#viewupper');
+  if (fv && fb && ub) {
+    fb.style.display = ub.style.display = '';
+    fb.addEventListener('click', () => { const asp = innerWidth / innerHeight; Object.assign(VIEW, { cx: fv.cx, cy: fv.cy, half: Math.max(fv.half, fv.halfW / asp) }); saveView(); });
+    ub.addEventListener('click', resetView);
+  }
 }
 const F = {};          // 表情プリセットを足し込んだ、最終的なパラメータ
 const smileSide = { R: 1, L: 1 };   // 笑いの目の、片目ずつの効き（台本で、ウインクの開けている方の目を細めないために使う。ふだんは 1）
@@ -2684,6 +2829,7 @@ function render(time, dt) {
   pose.oy = tmp[1] - PIV[1] + (idle ? body.hb * 1.5 : 0);
 
   stepSway(dt, time);
+  armUpdate(time, dt);
   if (skipDraw) return;
   // 下まぶたは、口角が上がる・口が大きく開くと、ほおに押されて少し上がる
   eyes.R.lift = eyes.L.lift = tune.link * (0.03 * clamp(F.mouthForm, 0, 1) + 0.022 * clamp(F.mouthOpen, 0, 1));
@@ -2817,10 +2963,12 @@ function gazeStep(g, key, dt) {
 const MP_VER = '0.10.14';
 const MP_DIR = new URL(`vendor/mediapipe/tasks-vision/${MP_VER}/`, location.href).href.replace(/\?.*$/, '');
 const MP_MODEL = new URL('vendor/mediapipe/face_landmarker/float16/1/face_landmarker.task', location.href).href.replace(/\?.*$/, '');
+const MP_HAND = new URL('vendor/mediapipe/hand_landmarker/hand_landmarker.task', location.href).href.replace(/\?.*$/, '');
+let handLm = null, handTick = 0;
 let landmarker = null, camReady = false, camStarting = false, lastVideoTime = -1;
 async function startCamera() {
-  if (camReady) { status('カメラで追従中'); return; }
-  status('カメラとモデルを準備中…');
+  if (camReady) { status('鏡頭追蹤中'); return; }
+  status('正在準備鏡頭與追蹤模型…');
   // 準備の最中に、もう 1 回呼ばれても、2 重に始めない。2 重に始めると、先の再生が打ち切られて（AbortError）、
   // 動かし方がマウスへ戻るのに、あとの準備が終わって「カメラで追従中」と出る（URL の mode=camera で起きた。起動時に setMode が 2 回呼ばれる）
   if (camStarting) return;
@@ -2838,13 +2986,19 @@ async function startCamera() {
       },
       runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: true,
     });
+    if (ARMS) {   // 手の追従（読み込めなくても、顔の追従は続ける）
+      try {
+        status('正在準備手部追蹤…');
+        handLm = await mp.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: MP_HAND, delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 2 });
+      } catch (e) { console.warn('hand landmarker', e); handLm = null; }
+    }
     camReady = true;
     // 準備の間に、ほかの動かし方へ切り替えられていたら、小窓と表示は出さない（次に Web カメラを押したとき、すぐ始まる）
-    if (mode === 'camera') { cam.style.display = 'block'; status('カメラで追従中'); }
+    if (mode === 'camera') { cam.style.display = 'block'; status('鏡頭追蹤中'); }
   } catch (err) {
     console.error(err);
     if (mode === 'camera') setMode('mouse');
-    status('カメラを開始できませんでした: ' + err.message);
+    status('鏡頭無法啟動：' + err.message);
   } finally {
     camStarting = false;
   }
@@ -2855,6 +3009,7 @@ function trackCamera(time) {
   lastVideoTime = cam.currentTime;
   const res = landmarker.detectForVideo(cam, time);
   if (!res.faceBlendshapes || !res.faceBlendshapes.length) return;
+  if (handLm && (handTick++ & 1) === 0) trackHands(cam, time, res.faceLandmarks && res.faceLandmarks[0]);
   const b = {};
   for (const c of res.faceBlendshapes[0].categories) b[c.categoryName] = c.score;
   const m = res.facialTransformationMatrixes[0].data; // 列優先の 4x4
@@ -2879,6 +3034,32 @@ function trackCamera(time) {
   target.mouthWidth = clamp(1 - (b.mouthPucker || 0) * 0.6 + smile * 0.15, 0.4, 1.3);
 }
 
+// 手: カメラの絵の中の手首の位置を、顔の位置と大きさを物差しにして、キャラの絵の座標へ写す
+function trackHands(cam, time, fl) {
+  if (!fl) return;
+  const W = cam.videoWidth || 640, H = cam.videoHeight || 480;
+  const sx = (x) => (mirror ? 1 - x : x) * W;
+  const fcx = (sx(fl[234].x) + sx(fl[454].x)) / 2, fcy = (fl[234].y + fl[454].y) / 2 * H;
+  const fw = Math.hypot(sx(fl[234].x) - sx(fl[454].x), (fl[234].y - fl[454].y) * H);
+  if (fw < 10) return;
+  const hr = handLm.detectForVideo(cam, time + 0.5);
+  const now = time / 1000, k = 620 / fw;
+  const fx0 = HX + pose.ox, fy0 = 700 + pose.oy;   // キャラの顔のまん中（ほほの高さ）
+  for (const h of hr.landmarks || []) {
+    const P = (i) => [sx(h[i].x), h[i].y * H];
+    const w0 = P(0), sd = w0[0] < fcx ? 'R' : 'L';
+    armCtl.ik[sd] = [fx0 + (w0[0] - fcx) * k, fy0 + (w0[1] - fcy) * k];
+    const m9 = P(9); armCtl.dir[sd] = Math.atan2(m9[1] - w0[1], m9[0] - w0[0]);
+    const d = (a, b) => { const A = P(a), B = P(b); return Math.hypot(A[0] - B[0], A[1] - B[1]); };
+    const ext = (tip, pip) => d(tip, 0) > d(pip, 0) * 1.12;
+    const fi = [ext(8, 6), ext(12, 10), ext(16, 14), ext(20, 18)], th = d(4, 5) > d(0, 9) * 0.55;
+    const n = fi.filter(Boolean).length;
+    const g = n >= 4 ? 'open' : fi[0] && fi[1] && !fi[2] ? 'peace' : fi[0] && n === 1 ? 'point' : n === 0 ? (th ? 'thumb' : 'fist') : 'open';
+    arm[sd].gT = g; armCtl.seen[sd] = now;
+  }
+  for (const sd of ['R', 'L']) if (armCtl.ik[sd] && now - armCtl.seen[sd] > 0.5) { armCtl.ik[sd] = null; armCtl.dir[sd] = null; setArmPose(sd, 'down'); }
+}
+
 // マイクの音量で口を開ける
 let micOn = false, analyser = null, micBuf = null;
 // ---- 口パク（マイクの音 → 母音 → 口の形）------------------------------------
@@ -2891,14 +3072,14 @@ let lip = null;
 //                 開き  幅    すぼめ 歯
 // 母音ごとの口の形。初期値は model.json の mouthShapes（キャラの設定）。操作パネルの「母音の口の大きさ」で変えられ、ブラウザに保存する
 const SHAPE_KEYS = [
-  { key: 'open', label: '開き（高さ）', min: 0, max: 1, to: 'mouthOpen' },
-  { key: 'width', label: '幅', min: 0.4, max: 1.3, to: 'mouthWidth' },
-  { key: 'y', label: '上下の位置', min: -1, max: 1, to: 'mouthY' },
-  { key: 'lift', label: '開く向き（上へ）', min: 0, max: 1, to: 'mouthLift' },
-  { key: 'round', label: '丸さ（すぼめ）', min: 0, max: 1, to: 'mouthRound' },
-  { key: 'top', label: '上の線の反り', min: -1, max: 1, to: 'mouthTop' },
-  { key: 'point', label: '下のとがり', min: 0, max: 1, to: 'mouthPoint' },
-  { key: 'teeth', label: '歯を見せる', min: 0, max: 1, to: 'mouthTeeth' },
+  { key: 'open', label: '張開（高度）', min: 0, max: 1, to: 'mouthOpen' },
+  { key: 'width', label: '寬度', min: 0.4, max: 1.3, to: 'mouthWidth' },
+  { key: 'y', label: '上下位置', min: -1, max: 1, to: 'mouthY' },
+  { key: 'lift', label: '張開方向（往上）', min: 0, max: 1, to: 'mouthLift' },
+  { key: 'round', label: '圓度（嘟嘴）', min: 0, max: 1, to: 'mouthRound' },
+  { key: 'top', label: '上唇線弧度', min: -1, max: 1, to: 'mouthTop' },
+  { key: 'point', label: '下唇尖度', min: 0, max: 1, to: 'mouthPoint' },
+  { key: 'teeth', label: '露牙齒', min: 0, max: 1, to: 'mouthTeeth' },
 ];
 const SHAPE_DEF = {
   a: { open: 0.85, width: 1.05, y: 0, lift: 0.15, round: 0, top: 0, point: 0, teeth: 0 },
@@ -2915,9 +3096,9 @@ try { const sv = JSON.parse(localStorage.getItem(SHAPE_KEY) || '{}'); for (const
 // （開き・幅を動かしても、形が変わらなかった）。絵の線を、閉じた口のまん中の線から縦に伸び縮み・横に伸び縮み・上下にずらす。
 // 初期値は model.json の keyMouthShapes（char.json の同じ名前）。書かなければ、倍率 1・ずれ 0 = 前と同じ形
 const KM_SHAPE_KEYS = [
-  { key: 'open', label: '開き（倍率）', min: 0.4, max: 1.6 },
+  { key: 'open', label: '張開（倍率）', min: 0.4, max: 1.6 },
   { key: 'width', label: '幅（倍率）', min: 0.6, max: 1.4 },
-  { key: 'y', label: '上下の位置', min: -1, max: 1 },
+  { key: 'y', label: '上下位置', min: -1, max: 1 },
 ];
 const KM_SHAPE = {}, KM_SHAPE_KEY = MODEL_NAME + '.keyMouthShapes.v1';
 for (const v of LS.VOWELS) KM_SHAPE[v] = Object.assign({ open: 1, width: 1, y: 0 }, (model.keyMouthShapes || {})[v] || {});
@@ -2954,7 +3135,7 @@ async function startMic() {
     lip = await LS.startLipSync(lipSet);
     micOn = true;
   } catch (err) {
-    status('マイクを開始できませんでした: ' + err.message);
+    status('麥克風無法啟動：' + err.message);
     $('#mic').checked = false;
   }
 }
@@ -3033,27 +3214,27 @@ function trackLipDemo(time) {
 // ダイジェスト版デモ台本（約 14 秒で 1 周。振り向き・かしげの揺れ、口パク、主要表情をテンポよく見せる）
 const ACT = [
   // 1. 気づく → あいさつ（にこ＋うなずき）
-  { d: 0, look: [0.45, -0.1], follow: 0.5, dur: 0.01, lag: 0, expr: '通常', eye: 1, smile: 0, tilt: 3, wink: 0, lean: 0, sink: 0, blink: 0 },
-  { d: 0.45, look: [0, 0], follow: 0.95, dur: 0.38, expr: 'にこ', say: 'こんにちはー！', nod: { n: 1, amp: 14, per: 0.45 }, tilt: 6 },
+  { d: 0, look: [0.45, -0.1], follow: 0.5, dur: 0.01, lag: 0, expr: '通常', eye: 1, smile: 0, tilt: 3, wink: 0, lean: 0, sink: 0, blink: 0, arm: { R: 'down', L: 'down' } },
+  { d: 0.45, look: [0, 0], follow: 0.95, dur: 0.38, expr: 'にこ', say: 'こんにちはー！', nod: { n: 1, amp: 14, per: 0.45 }, tilt: 6, arm: { R: 'wave' } },
   // 2. 左右に振って髪・傘の揺れを見せる → キラキラ
-  { a: 0.15, expr: '通常', smile: 0.4, look: [0.85, 0.08], follow: 0.95, dur: 0.42, tilt: -8 },
+  { a: 0.15, expr: '通常', smile: 0.4, look: [0.85, 0.08], follow: 0.95, dur: 0.42, tilt: -8, arm: { R: 'down' } },
   { d: 0.95, look: [-0.85, 0.05], follow: 0.95, dur: 0.46, tilt: 9 },
-  { d: 1.05, look: [0, 0.05], follow: 0.95, dur: 0.36, expr: 'キラキラ', eye: 1.08, hop: 0.85, tilt: -3, smile: 0.3, say: 'みてみて！' },
+  { d: 1.05, look: [0, 0.05], follow: 0.95, dur: 0.36, expr: 'キラキラ', eye: 1.08, hop: 0.85, tilt: -3, smile: 0.3, say: 'みてみて！', arm: { R: 'point' } },
   // 3. 照れ → てへ（片目ウインク）
-  { a: 0.2, expr: '照れ', eye: 1, look: [-0.45, -0.3], follow: 0.6, dur: 0.42, tilt: -9, smile: 0.2, say: 'えへへ…' },
+  { a: 0.2, expr: '照れ', eye: 1, look: [-0.45, -0.3], follow: 0.6, dur: 0.42, tilt: -9, smile: 0.2, say: 'えへへ…', arm: { R: 'cheek' } },
   { a: 0.15, expr: 'てへ', wink: 1, look: [0, 0], head: [-0.1, -0.04], dur: 0.35, tilt: 10 },
   // 4. びっくり（青ざめ）→ すねる（怒り）
-  { d: 1.25, expr: '青ざめ', wink: 0, look: [-0.85, 0.1], follow: 0.8, dur: 0.28, lag: 0.08, eye: 1.12, hop: 0.6, tilt: -4, say: 'わっ！', blink: 0 },
-  { a: 0.25, expr: '怒り', eye: 1, look: [0.75, 0.12], follow: 0.85, dur: 0.38, tilt: 7, say: 'もー！' },
+  { d: 1.25, expr: '青ざめ', wink: 0, look: [-0.85, 0.1], follow: 0.8, dur: 0.28, lag: 0.08, eye: 1.12, hop: 0.6, tilt: -4, say: 'わっ！', blink: 0, arm: { R: 'fist', L: 'fist' } },
+  { a: 0.25, expr: '怒り', eye: 1, look: [0.75, 0.12], follow: 0.85, dur: 0.38, tilt: 7, say: 'もー！', arm: { R: 'hip', L: 'hip' } },
   // 5. 笑顔 → ハート → ω
-  { a: 0.25, expr: '笑顔', look: [0, 0.04], head: [0.05, 0.06], dur: 0.36, tilt: -5, laugh: 1.1, say: 'あはは！' },
+  { a: 0.25, expr: '笑顔', look: [0, 0.04], head: [0.05, 0.06], dur: 0.36, tilt: -5, laugh: 1.1, say: 'あはは！', arm: { R: 'peace', L: 'down' } },
   { a: 0.2, expr: 'ハート', look: [0, 0], head: [0, -0.06], dur: 0.42, tilt: 8, smile: 0.3 },
-  { d: 1.2, expr: 'ω', head: [0, 0.03], dur: 0.35, tilt: -6, nod: { n: 1, amp: 10, per: 0.38 } },
+  { d: 1.2, expr: 'ω', arm: { R: 'down' }, head: [0, 0.03], dur: 0.35, tilt: -6, nod: { n: 1, amp: 10, per: 0.38 } },
   // 6. ぐるぐる → 首振り → おわりのあいさつ（にこ）
   { d: 1.15, expr: 'ぐるぐる', tilt: 0, spin: 1.6 },
   { d: 1.65, expr: '閉じ目', shake: { n: 2, amp: 12, per: 0.24 } },
-  { d: 0.6, expr: 'にこ', eye: 1, look: [0, 0], head: [0, 0], dur: 0.38, tilt: 6, say: 'またねー！', nod: { n: 1, amp: 13, per: 0.42 } },
-  { a: 0.35, expr: '通常', smile: 0.3, tilt: 0 },
+  { d: 0.6, expr: 'にこ', eye: 1, look: [0, 0], head: [0, 0], dur: 0.38, tilt: 6, say: 'またねー！', nod: { n: 1, amp: 13, per: 0.42 }, arm: { R: 'wave' } },
+  { a: 0.35, expr: '通常', smile: 0.3, tilt: 0, arm: { R: 'down' } },
   { d: 0.65 },
 ];
 { // 台本の各行の時刻を決める
@@ -3077,7 +3258,7 @@ function actReset(ts) {
   act.hF = [0, 0]; act.hT = [0, 0]; act.L = [0, 0];
 }
 function actStop() {   // デモをやめたとき、デモが動かしていた値を元へ戻す
-  act.on = false; act.t0 = null; act.eyeR = act.eyeL = 1; body.act = 0;
+  act.on = false; act.t0 = null; act.eyeR = act.eyeL = 1; body.act = 0; if (ARMS) { setArmPose('R', 'down'); setArmPose('L', 'down'); }
   for (const k of ['mouthForm', 'browY', 'browAngle']) target[k] = P_OF[k].def;
   if (!micOn) restMouth();
 }
@@ -3097,6 +3278,7 @@ function actFire(c) {
   }
   if (c.blink === 1 && !blink.steps) blink.next = nowT;
   if (c.expr) setExpr(c.expr);
+  if (c.arm && ARMS) for (const sd in c.arm) { armCtl.ik[sd] = null; setArmPose(sd, c.arm[sd]); }
   for (const k of ['tilt', 'lean', 'smile', 'eye', 'wink', 'sink']) if (k in c) act[k] = c[k];
   act.eyeRate = c.eyeRate || 9;
   if (c.line) { act.line = c.line; act.lineT0 = tc; status(c.say); }
@@ -3217,7 +3399,7 @@ function setMode(m) {
   if (m === 'camera') startCamera();
   else {
     $('#cam').style.display = 'none';
-    status({ mouse: 'マウスカーソルの方を向きます', demo: 'ひとり芝居を、くり返し再生します（声は出ません）', manual: '向きや表情を、手で止めています（上の「動かし方」を押すと、戻ります）' }[m] || '');
+    status({ mouse: '會轉頭看向游標／手指', demo: '重複播放獨角戲（沒有聲音）', manual: '目前是手動固定方向與表情（按上方「操控方式」可恢復）' }[m] || '');
   }
   if (m === 'camera' && camReady) $('#cam').style.display = 'block';
   if (m !== 'demo' && act.on) actStop();
@@ -3283,20 +3465,20 @@ for (const p of PHYS) p.ug = urlNum('uphys', p.id, p.ug, 0, 2);
 const saveUser = () => { try { const o = Object.assign({ phys: {} }, USER); for (const p of PHYS) o.phys[p.id] = p.ug; localStorage.setItem(USER_KEY, JSON.stringify(o)); } catch (e) { /* 保存できなくても動作は続ける */ } };
 {
   const root = $('#p_feel');
-  root.insertAdjacentHTML('beforeend', '<h3>動きの好み</h3>');
-  const PRESETS = [['おちついた', { sway: 0.7, body: 0.8, puru: 0.7 }], ['ふつう', { sway: 1.25, body: 1.35, puru: 1.2 }], ['元気', { sway: 1.7, body: 1.8, puru: 1.6 }]];
+  root.insertAdjacentHTML('beforeend', '<h3>動態偏好</h3>');
+  const PRESETS = [['沉穩', { sway: 0.7, body: 0.8, puru: 0.7 }], ['普通', { sway: 1.25, body: 1.35, puru: 1.2 }], ['活潑', { sway: 1.7, body: 1.8, puru: 1.6 }]];
   const row = document.createElement('div'); row.className = 'row'; row.id = 'presets'; row.style.marginBottom = '6px'; root.appendChild(row);
   const mark = () => { for (const b of row.querySelectorAll('button[data-i]')) b.classList.toggle('on', USER_ITEMS.every((u) => Math.abs(USER[u.key] - PRESETS[+b.dataset.i][1][u.key]) < 0.005)); };
   const setAll = (o) => { for (const u of USER_ITEMS) { USER[u.key] = o[u.key]; u.input.value = o[u.key]; u.show(); } saveUser(); mark(); };
   // 揺れ方の違いは、キャラが動いたときにしか見えない。まとめボタンを押したとき・つまみを離したときに、ためしの動き（左右に振って、うなずく）を入れる
   PRESETS.forEach(([name], i) => { const b = document.createElement('button'); b.textContent = name; b.dataset.i = i; b.addEventListener('click', () => { setAll(PRESETS[i][1]); previewMotion(); }); row.appendChild(b); });
-  const pv = document.createElement('button'); pv.id = 'feelpreview'; pv.className = 'ghost'; pv.textContent = '▶ ためしに動かす';
-  pv.title = '顔を左右に振って、うなずきます（揺れ方の違いを見るため。動かし方が「マウス」のとき）';
+  const pv = document.createElement('button'); pv.id = 'feelpreview'; pv.className = 'ghost'; pv.textContent = '▶ 試動一下';
+  pv.title = '左右搖頭再點頭（用來看擺動差異，在「滑鼠」模式下）';
   pv.addEventListener('click', previewMotion); row.appendChild(pv);
   for (const u of USER_ITEMS) u.fmt = pct;
   buildSliders(root, USER_ITEMS, USER, () => { saveUser(); mark(); });
   for (const u of USER_ITEMS) u.input.addEventListener('change', previewMotion);   // つまみを離したとき
-  const note = document.createElement('div'); note.className = 'hint'; note.textContent = '100% が、このキャラの初期の動きです。値を変えると、ためしに顔を振って見せます（揺れ方の違いは、動いたときに見えます）。';
+  const note = document.createElement('div'); note.className = 'hint'; note.textContent = '100% 是這個角色的預設動態。改數值後會試著搖一下頭給你看（擺動差異要動起來才看得出）。';
   root.appendChild(note);
   mark();
   PREF_RESETS.push(() => setAll(PRESETS[1][1]));
@@ -3307,7 +3489,7 @@ const saveUser = () => { try { const o = Object.assign({ phys: {} }, USER); for 
     const lists = PHYS.map((p) => ({ p, it: { key: 'ug', label: p.label || p.id, min: 0, max: 2, def: 1, step: 0.05, fmt: pct } }));
     for (const { p, it } of lists) { buildSliders(box, [it], p, saveUser); it.input.addEventListener('change', previewMotion); }
     let open = false;
-    const show = () => { box.style.display = open ? '' : 'none'; tg.textContent = (open ? '▾ ' : '▸ ') + '飾りごとに決める（' + PHYS.length + ' 個）'; };
+    const show = () => { box.style.display = open ? '' : 'none'; tg.textContent = (open ? '▾ ' : '▸ ') + '每個飾品個別設定（' + PHYS.length + ' 個）'; };
     tg.addEventListener('click', () => { open = !open; show(); });
     root.appendChild(tg); root.appendChild(box); show();
     PREF_RESETS.push(() => { for (const { p, it } of lists) { p.ug = 1; it.input.value = 1; it.show(); } saveUser(); });
@@ -3317,9 +3499,9 @@ const saveUser = () => { try { const o = Object.assign({ phys: {} }, USER); for 
 // 止めたまま下の上限スライダーを動かすと、その場で顔が変わるので、崩れない所まで下げて決められる
 {
   const root = $('#p_limits');
-  root.insertAdjacentHTML('beforeend', '<h3>向きの上限</h3>');
+  root.insertAdjacentHTML('beforeend', '<h3>轉頭角度上限</h3>');
   const note = document.createElement('div');
-  note.textContent = '向きのボタンを押すと、その向きの上限いっぱいで顔が止まります。止めたまま、下の上限を動かして、崩れない所・好みの所に決めてください。';
+  note.textContent = '按方向按鈕，臉會停在該方向的上限。停住時調整下面的上限，找到不崩壞、你喜歡的角度。';
   note.className = 'hint'; note.style.cssText = 'margin:0 0 6px';
   root.appendChild(note);
   const grid = document.createElement('div');
@@ -3343,8 +3525,8 @@ const saveUser = () => { try { const o = Object.assign({ phys: {} }, USER); for 
   const LIMITS = TUNE.slice(0, 4);   // 左右・上・下・かしげの上限
   buildSliders(root, LIMITS, tune, saveTune);
   const back = document.createElement('button');
-  back.id = 'dirback'; back.textContent = '止めるのをやめる'; back.style.marginTop = '6px';
-  back.title = '向きを止める前の動かし方（マウスなど）へ戻します';
+  back.id = 'dirback'; back.textContent = '取消固定'; back.style.marginTop = '6px';
+  back.title = '回到固定前的操控方式（滑鼠等）';
   back.addEventListener('click', () => setMode(lastLive));
   root.appendChild(back);
   PREF_RESETS.push(() => { for (const t of LIMITS) { tune[t.key] = t.def; t.input.value = t.def; t.show(); } saveTune(); });
@@ -3352,7 +3534,7 @@ const saveUser = () => { try { const o = Object.assign({ phys: {} }, USER); for 
 buildSliders($('#tune'), TUNE.slice(4), tune, saveTune);   // 残りは「キャラを作る人向け」
 {
   const b = document.createElement('button');
-  b.textContent = '顔の動き・髪の揺れを初期値に戻す（向きの上限も）';
+  b.textContent = '臉部動態與頭髮擺動恢復預設（含轉頭上限）';
   b.style.marginTop = '6px';
   b.addEventListener('click', () => { for (const t of TUNE) { tune[t.key] = t.def; t.input.value = t.def; t.show(); } saveTune(); });
   $('#tune').appendChild(b);
@@ -3366,11 +3548,11 @@ if (model.mouthVector && !keyMouth) {   // キーの形の口（描いた絵の�
   let mh = 0; for (const ch of JSON.stringify(mdef)) mh = (mh * 31 + ch.charCodeAt(0)) >>> 0;
   const MKEY = MODEL_NAME + '.mouth.v2.' + mh.toString(36);
   const mouthItems = [
-    { label: '線の色', get: () => mv.line, set: (v) => { mv.line = v; } },
+    { label: '線條顏色', get: () => mv.line, set: (v) => { mv.line = v; } },
     { label: '口の中（上）', get: () => mv.inside[0], set: (v) => { mv.inside[0] = v; } },
     { label: '口の中（下）', get: () => mv.inside[1], set: (v) => { mv.inside[1] = v; } },
-    { label: '舌の色', get: () => mv.tongue, set: (v) => { mv.tongue = v; } },
-    { label: '歯の色', get: () => mv.teeth, set: (v) => { mv.teeth = v; } },
+    { label: '舌頭顏色', get: () => mv.tongue, set: (v) => { mv.tongue = v; } },
+    { label: '牙齒顏色', get: () => mv.teeth, set: (v) => { mv.teeth = v; } },
   ];
   const applySaved = (o) => {
     if (!o) return;
@@ -3380,7 +3562,7 @@ if (model.mouthVector && !keyMouth) {   // キーの形の口（描いた絵の�
   };
   try { applySaved(JSON.parse(localStorage.getItem(MKEY) || 'null')); } catch (e) { /* 保存が使えない環境では初期値のまま */ }
   const saveMouth = () => { try { localStorage.setItem(MKEY, JSON.stringify(mv)); } catch (e) { /* 同上 */ } };
-  const root = uiSection('mouthColor', '口の色と線');
+  const root = uiSection('mouthColor', '嘴的顏色與線條');
   const inputs = [];
   for (const it of mouthItems) {
     const l = document.createElement('label'); l.className = 'sl';
@@ -3391,7 +3573,7 @@ if (model.mouthVector && !keyMouth) {   // キーの形の口（描いた絵の�
     show(); inputs.push(() => { inp.value = it.get(); show(); });
     root.appendChild(l);
   }
-  for (const sl of [{ key: 'lineWidth', label: '線の太さ', min: 1, max: 12 }, { key: 'teethMax', label: '歯の見える幅', min: 0, max: 30 }]) {
+  for (const sl of [{ key: 'lineWidth', label: '線條粗細', min: 1, max: 12 }, { key: 'teethMax', label: '牙齒露出寬度', min: 0, max: 30 }]) {
     const l = document.createElement('label'); l.className = 'sl';
     l.innerHTML = `<span>${sl.label}</span><input type="range" min="${sl.min}" max="${sl.max}" step="0.1" value="${mv[sl.key]}"><span></span>`;
     const inp = l.children[1], val = l.children[2];
@@ -3401,7 +3583,7 @@ if (model.mouthVector && !keyMouth) {   // キーの形の口（描いた絵の�
     root.appendChild(l);
   }
   const b = document.createElement('button');
-  b.textContent = '口の色と線を初期値に戻す'; b.style.marginTop = '6px';
+  b.textContent = '嘴的顏色與線條恢復預設'; b.style.marginTop = '6px';
   b.addEventListener('click', () => { applySaved(mdef); for (const f of inputs) f(); saveMouth(); });
   root.appendChild(b);
 }
@@ -3418,7 +3600,7 @@ if (PHYS.length) {
   const physOut = () => { const o = {}; for (const s of PHYS) { o[s.id] = {}; for (const sl of PHYS_SLIDERS) o[s.id][sl.key] = Math.round(s[sl.key] * 100) / 100; } return o; };
   const savePhys = () => { try { localStorage.setItem(PHYS_KEY, JSON.stringify(physOut())); } catch (e) { /* 同上 */ } };
   model.physicsOut = physOut;
-  const root = uiSection('physics', `揺れ物（${PHYS.length} 個）`);   // 1 つずつの名前（model.json の physics の label）は、下の各行に出す
+  const root = uiSection('physics', `擺動物（${PHYS.length} 個）`);   // 1 つずつの名前（model.json の physics の label）は、下の各行に出す
   const lists = [];
   for (const s of PHYS) {
     const t = document.createElement('div'); t.textContent = s.label || s.id; t.style.cssText = 'margin-top:6px;color:#cfd3e0';
@@ -3428,7 +3610,7 @@ if (PHYS.length) {
     lists.push([s, list]);
   }
   const b = document.createElement('button');
-  b.textContent = '揺れ物を初期値に戻す'; b.style.marginTop = '6px';
+  b.textContent = '擺動物恢復預設'; b.style.marginTop = '6px';
   b.addEventListener('click', () => { for (const [s, list] of lists) for (const sl of list) { s[sl.key] = s.def[sl.key]; sl.input.value = s[sl.key]; sl.show(); } savePhys(); });
   root.appendChild(b);
 }
@@ -3440,17 +3622,17 @@ if (PHYS.length) {
   for (const t of EYE_TUNE) if (q.has(t.key)) eyeTune[t.key] = +q.get(t.key);
   for (const t of EYE_TUNE) eyeTune[t.key] = urlNum('eye', t.key, eyeTune[t.key], t.min, t.max);   // URL の set=
   const saveEye = () => { try { localStorage.setItem(EKEY, JSON.stringify(eyeTune)); } catch (e) { /* 同上 */ } };
-  const root = uiSection('eye', '瞳の動き（ぷるん・うるみ）');
+  const root = uiSection('eye', '瞳孔動態（Q 彈・水潤）');
   const note = document.createElement('div');
-  note.textContent = 'まばたきのあと、瞳がぷるんと揺れます。「まばたきさせる」を押すと、すぐに見られます。0 にすると、その動きは無くなります。';
+  note.textContent = '眨眼後瞳孔會 Q 彈晃動。按「眨一下眼」馬上看得到；設 0 就沒有這個動作。';
   note.style.cssText = 'color:#9aa0b0;margin-bottom:6px';
   root.appendChild(note);
-  const bb = document.createElement('button'); bb.id = 'blinkNow'; bb.textContent = 'まばたきさせる'; bb.style.marginBottom = '6px';
+  const bb = document.createElement('button'); bb.id = 'blinkNow'; bb.textContent = '眨一下眼'; bb.style.marginBottom = '6px';
   bb.addEventListener('click', () => { if (mode === 'manual' || mode === 'camera') setMode('mouse'); if (!blink.steps) blink.next = 0; });
   root.appendChild(bb);
   buildSliders(root, EYE_TUNE, eyeTune, saveEye);
   const b = document.createElement('button');
-  b.textContent = '瞳の動きを初期値に戻す'; b.style.marginTop = '6px';
+  b.textContent = '瞳孔動態恢復預設'; b.style.marginTop = '6px';
   b.addEventListener('click', () => { for (const t of EYE_TUNE) { eyeTune[t.key] = t.def; t.input.value = t.def; t.show(); } saveEye(); });
   root.appendChild(b);
 }
@@ -3458,9 +3640,9 @@ if (PHYS.length) {
 let vowelsOut = null;   // 「OBS 用の URL」に入れる、母音の形（初期値と違う物だけ）
 if (model.mouthVector && model.mouthVector.style === 2) {
   const root = $('#vowels');
-  root.insertAdjacentHTML('beforeend', '<h3>母音の口の大きさ</h3>');
+  root.insertAdjacentHTML('beforeend', '<h3>母音嘴型大小</h3>');
   const note = document.createElement('div'); note.className = 'hint'; note.style.cssText = 'margin:0 0 6px';
-  note.textContent = '母音を押すと、その口の形で止まります。下のスライダーで、声を出したときの、いちばん大きく開いた形を決めてください。もう一度押すと、止めるのをやめます。';
+  note.textContent = '按母音會停在該嘴型。用下面的滑桿決定發聲時張到最大的形狀。再按一次取消。';
   root.appendChild(note);
   const JA = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
   const row = document.createElement('div'); row.className = 'row'; row.id = 'vowelrow'; root.appendChild(row);
@@ -3469,8 +3651,8 @@ if (model.mouthVector && model.mouthVector.style === 2) {
   const S_KEYS = keyMouth ? KM_SHAPE_KEYS : SHAPE_KEYS, S_VAL = keyMouth ? KM_SHAPE : VOWEL_SHAPE, S_INIT = keyMouth ? KM_SHAPE_INIT : SHAPE_INIT, S_STORE = keyMouth ? KM_SHAPE_KEY : SHAPE_KEY;
   // ここに出すのは、開き・幅・上下の位置の 3 つ。式で描く口（前の作り方）の残りの項目は、「キャラを作る人向け」に出す
   const P_KEYS = S_KEYS.slice(0, 3), A_KEYS = S_KEYS.slice(3);
-  const abox = A_KEYS.length ? uiSection('vowels', '母音の口の形（くわしく）') : null;
-  if (abox) { const n2 = document.createElement('div'); n2.className = 'hint'; n2.style.marginTop = '0'; n2.textContent = '「好みに合わせる」の「母音の口の大きさ」で母音を選ぶと、その母音の、残りの項目がここに出ます。'; abox.appendChild(n2); }
+  const abox = A_KEYS.length ? uiSection('vowels', '母音嘴型（詳細）') : null;
+  if (abox) { const n2 = document.createElement('div'); n2.className = 'hint'; n2.style.marginTop = '0'; n2.textContent = '在「個人偏好」的「母音嘴型大小」選一個母音，其餘項目會出現在這裡。'; abox.appendChild(n2); }
   const saveShapes = () => { try { localStorage.setItem(S_STORE, JSON.stringify(S_VAL)); } catch (e) { /* 保存できなくても動作は続ける */ } };
   const shapesOut = () => { const o = {}; for (const v of LS.VOWELS) { o[v] = {}; for (const k of S_KEYS) o[v][k.key] = Math.round(S_VAL[v][k.key] * 100) / 100; } return o; };
   if (keyMouth) model.keyMouthShapesOut = shapesOut; else model.mouthShapesOut = shapesOut;
@@ -3489,7 +3671,7 @@ if (model.mouthVector && model.mouthVector.style === 2) {
     let ael = null, alist = [];
     if (abox) { ael = document.createElement('div'); ael.style.display = 'none'; abox.appendChild(ael); alist = A_KEYS.map((k) => Object.assign({}, k)); buildSliders(ael, alist, S_VAL[v], saveShapes); }
     const resetOne = () => { for (const k of list.concat(alist)) { S_VAL[v][k.key] = S_INIT[v][k.key]; k.input.value = S_VAL[v][k.key]; k.show(); } };
-    const r = document.createElement('button'); r.textContent = '「' + JA[v] + '」を初期値に戻す'; r.style.marginTop = '4px';
+    const r = document.createElement('button'); r.textContent = '「' + JA[v] + '」恢復預設'; r.style.marginTop = '4px';
     r.addEventListener('click', () => { resetOne(); saveShapes(); });
     el.appendChild(r);
     groups[v] = { el, ael, resetOne };
@@ -3500,21 +3682,21 @@ if (model.mouthVector && model.mouthVector.style === 2) {
 // ---- マイクの口パク（好みに合わせる）。値はブラウザに保存する（キャラではなく、話す人とマイクに付く値）
 {
   const root = $('#p_lip');
-  root.insertAdjacentHTML('beforeend', '<h3>マイクの口パク</h3>');
+  root.insertAdjacentHTML('beforeend', '<h3>麥克風對嘴</h3>');
   const LIP_ITEMS = [
-    { key: 'gain', label: '口パクの大きさ', min: 0.3, max: 3, def: 1, fmt: pct },
-    { key: 'gate', label: '小さい音を無視', min: 0.002, max: 0.06, def: 0.012, fmt: (v) => v.toFixed(3) },
-    { key: 'scale', label: '声の高さ', min: 0.85, max: 1.5, def: 1.15 },
+    { key: 'gain', label: '對嘴幅度', min: 0.3, max: 3, def: 1, fmt: pct },
+    { key: 'gate', label: '忽略小聲音', min: 0.002, max: 0.06, def: 0.012, fmt: (v) => v.toFixed(3) },
+    { key: 'scale', label: '聲音高低', min: 0.85, max: 1.5, def: 1.15 },
   ];
   buildSliders(root, LIP_ITEMS, lipSet, () => LS.saveSettings(lipSet));
   PREF_RESETS.push(() => { for (const k of LIP_ITEMS) { lipSet[k.key] = k.def; k.input.value = k.def; k.show(); } LS.saveSettings(lipSet); });
   const note = document.createElement('div'); note.className = 'hint';
-  note.textContent = '口の形が声と合わないときは、「声を覚えさせる」を押して、案内のとおりに「あー」「いー」…と 1 つずつ、のばして言ってください。';
+  note.textContent = '嘴型對不上聲音時，按「校正聲音」，照提示一個一個拉長音說「啊—」「一—」…';
   root.appendChild(note);
   const JA = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
   const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '6px';
   const info = document.createElement('div'); info.id = 'lipinfo'; info.className = 'hint'; info.style.minHeight = '1.5em';
-  const showCal = () => { const c = lipSet.centers || {}; info.textContent = '覚えた声: ' + (LS.VOWELS.filter((v) => c[v]).map((v) => JA[v]).join(' ') || 'なし（一般的な値 ×「声の高さ」を使っています）'); };
+  const showCal = () => { const c = lipSet.centers || {}; info.textContent = '已錄聲音：' + (LS.VOWELS.filter((v) => c[v]).map((v) => JA[v]).join(' ') || '無（使用一般值 ×「聲音高低」）'); };
   // 声を覚えさせる: あ → お を、1 つずつ案内する（押してから言い始めるまでの間を取る）
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   let busy = false;
@@ -3523,62 +3705,62 @@ if (model.mouthVector && model.mouthVector.style === 2) {
     busy = true; btn.classList.add('on');
     try {
       if (!lip) { $('#mic').checked = true; await startMic(); }
-      if (!lip) { info.textContent = 'マイクを使えませんでした。ブラウザの、マイクの許可を確かめてください。'; return; }
+      if (!lip) { info.textContent = '無法使用麥克風，請確認瀏覽器的麥克風權限。'; return; }
       for (let i = 0; i < list.length; i++) {
         const v = list[i], cnt = list.length > 1 ? '（' + (i + 1) + ' / ' + list.length + '）' : '';
         let r = null;
         for (let k = 0; k < 2 && !r && lip; k++) {
-          info.textContent = (k ? '聞き取れませんでした。もう一度、' : '') + '「' + JA[v] + 'ー」と、のばして言ってください…' + cnt;
+          info.textContent = (k ? '沒聽清楚，請再說一次「' : '') + '「' + JA[v] + 'ー」，拉長音說出來…' + cnt;
           await wait(700);
           if (lip) r = await lip.calibrate(v, 1300);
         }
-        if (!r) { info.textContent = '「' + JA[v] + '」が聞き取れませんでした。静かな所で、もう一度押してください。'; return; }
+        if (!r) { info.textContent = '「' + JA[v] + '」沒聽清楚，請到安靜的地方再按一次。'; return; }
       }
       showCal();
     } finally { busy = false; btn.classList.remove('on'); }
   };
-  const wiz = document.createElement('button'); wiz.id = 'lipwiz'; wiz.textContent = '声を覚えさせる';
-  wiz.title = '「あ」から「お」まで、順に 1 秒ずつ、あなたの声を覚えます';
+  const wiz = document.createElement('button'); wiz.id = 'lipwiz'; wiz.textContent = '校正聲音';
+  wiz.title = '從「a」到「o」依序各錄 1 秒，記住你的聲音';
   wiz.addEventListener('click', () => learn(LS.VOWELS, wiz));
   row.appendChild(wiz);
   const row2 = document.createElement('div'); row2.className = 'row hint'; row2.style.gap = '2px';
-  row2.appendChild(document.createTextNode('1 つだけ覚え直す:'));
+  row2.appendChild(document.createTextNode('只重錄一個：'));
   for (const v of LS.VOWELS) {
     const b = document.createElement('button'); b.textContent = JA[v]; b.className = 'ghost mini';
-    b.title = '「' + JA[v] + '」だけ、覚え直す';
+    b.title = '「' + JA[v] + '」單獨重錄';
     b.addEventListener('click', () => learn([v], b));
     row2.appendChild(b);
   }
-  const clr = document.createElement('button'); clr.textContent = '忘れる'; clr.className = 'ghost';
+  const clr = document.createElement('button'); clr.textContent = '清除'; clr.className = 'ghost';
   clr.addEventListener('click', () => { lipSet.centers = null; LS.saveSettings(lipSet); showCal(); });
   row.appendChild(clr);
   root.appendChild(row); root.appendChild(row2); root.appendChild(info); showCal();
   // 口のデモ（音は出さない）: 「口パクデモ」は、ふだんの画面に置く。「あいうえお」は、母音の口の大きさの所に置く
   const demos = $('#demos');
-  const talk = document.createElement('button'); talk.id = 'talkdemo'; talk.textContent = '口パクデモ';
-  talk.title = 'せりふの母音どおりに口を動かします（音は出ません）。もう一度押すと止まります';
+  const talk = document.createElement('button'); talk.id = 'talkdemo'; talk.textContent = '對嘴示範';
+  talk.title = '照台詞母音動嘴（沒有聲音）。再按一次停止';
   const showTalk = () => talk.classList.toggle('on', talkDemo >= 0);
   talk.addEventListener('click', () => { if (talkDemo >= 0) { talkDemo = -1; if (!micOn) restMouth(); } else talkDemo = performance.now() / 1000; showTalk(); });
   demos.appendChild(talk); showTalk();
-  const demo = document.createElement('button'); demo.id = 'aiueo'; demo.textContent = 'あいうえお と言わせる';
-  demo.title = '「あ・い・う・え・お」を順に 2 回言わせます（音は出ません）';
+  const demo = document.createElement('button'); demo.id = 'aiueo'; demo.textContent = '讓她說 a i u e o';
+  demo.title = '讓她依序說兩次「a・i・u・e・o」（沒有聲音）';
   demo.addEventListener('click', () => { talkDemo = -1; showTalk(); lipDemo = performance.now() / 1000; });
   const vr = $('#vowelrow');
   if (vr) { demo.className = 'ghost'; vr.appendChild(demo); } else demos.appendChild(demo);
 }
 // ---- 「好みを全部もとに戻す」（動きの好み・向きの上限・マイクの口パクの 3 本・母音の口の大きさ。覚えた声は、消さない）
 {
-  const b = document.createElement('button'); b.id = 'prefreset'; b.className = 'wide'; b.textContent = '好みを全部もとに戻す';
-  b.title = '動きの好み・向きの上限・マイクの口パク・母音の口の大きさを、このキャラの初期値に戻します（覚えた声は、消しません）';
+  const b = document.createElement('button'); b.id = 'prefreset'; b.className = 'wide'; b.textContent = '偏好全部恢復';
+  b.title = '把動態偏好、轉頭上限、麥克風對嘴、母音嘴型恢復成角色預設（錄好的聲音不會刪）';
   b.style.marginTop = '14px';
   b.addEventListener('click', () => { for (const f of PREF_RESETS) f(); });
   $('#p_reset').appendChild(b);
 }
 // ---- 調整した値を、キャラの設定ファイル（partsgen/chars/<キャラ名>/char.json）へ入れる形で書き出す
 {
-  const root = uiSection('export', '今の調整値を書き出す（初期値にする）');
+  const root = uiSection('export', '匯出目前的調整值（當作預設）');
   const b = document.createElement('button');
-  b.textContent = '今の調整値を書き出す';
+  b.textContent = '匯出目前的調整值';
   // 文字の欄は、押されたときに初めて作る（最初から置くと、ヘッドレス Chrome での撮影が時々固まった）
   let ta = null;
   const makeTa = () => {
@@ -3601,7 +3783,7 @@ if (model.mouthVector && model.mouthVector.style === 2) {
     o.eyeTune = {}; for (const t of EYE_TUNE) o.eyeTune[t.key] = r2(eyeTune[t.key]);
     if (!ta) makeTa();
     ta.value = JSON.stringify(o, null, 1); ta.select();
-    const done = (ok) => { msg.textContent = (ok ? 'コピーしました。' : '下の文字を選んでコピーしてください。') + 'char.json の同じ名前の項目（tune・params・mouthVector・hat・physics_tune・mouthShapes・keyMouthShapes・eyeTune）と置き換えて、モデルを書き出し直すと初期値になります。口の形・口の幅は、「手で動かす」で動かしているときは、そのスライダーの今の値、それ以外のときは、今の初期値です。「動きの好み」の % は、使う人の好みなので、入りません。'; };
+    const done = (ok) => { msg.textContent = (ok ? '已複製。' : '請選取下方文字並複製。') + 'char.json の同じ名前の項目（tune・params・mouthVector・hat・physics_tune・mouthShapes・keyMouthShapes・eyeTune）と置き換えて、モデルを書き出し直すと初期値になります。口の形・口の幅は、「手で動かす」で動かしているときは、そのスライダーの今の値、それ以外のときは、今の初期値です。「動きの好み」の % は、使う人の好みなので、入りません。'; };
     done(false);   // 先に案内を出す（コピーの結果が返ってこない環境がある）
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(() => done(true), () => done(false));
   });
@@ -3619,18 +3801,31 @@ if (model.mouthVector && model.mouthVector.style === 2) {
   const xr = $('#exprs'), fr = xr.querySelector('.favs'), mr = xr.querySelector('.more');
   const add = (name, root, key) => {
     const b = document.createElement('button');
-    b.dataset.name = name; b.textContent = name;
-    if (key !== undefined) { const k = document.createElement('kbd'); k.textContent = key; b.appendChild(k); b.title = '数字キー ' + key + ' でも切り替え'; }
+    b.dataset.name = name; b.textContent = EXPR_ZH[name] || name;
+    if (key !== undefined) { const k = document.createElement('kbd'); k.textContent = key; b.appendChild(k); b.title = '數字鍵 ' + key + ' 也可切換'; }
     b.addEventListener('click', () => setExpr(name));
     root.appendChild(b);
   };
   favs.forEach((n, i) => add(n, fr, i < 10 ? String((i + 1) % 10) : undefined));
   const rest = names.filter((n) => !favs.includes(n));
   for (const n of rest) add(n, mr);
+  if (ARMS) {   // 手のしぐさ
+    $('#armsec').style.display = '';
+    let side = 'R';
+    const sb = document.querySelectorAll('#armside button');
+    for (const x of sb) x.addEventListener('click', () => { side = x.dataset.side; for (const y of sb) y.classList.toggle('on', y === x); });
+    const NAMES = [['down', '放下'], ['wave', '揮手'], ['peace', '比YA'], ['thumb', '讚'], ['point', '指'], ['fist', '握拳'], ['cheek', '托腮'], ['hip', '叉腰']];
+    const pr = $('#armposes');
+    for (const [k, label] of NAMES) {
+      const x = document.createElement('button'); x.textContent = label;
+      x.addEventListener('click', () => { for (const sd of side === 'B' ? ['R', 'L'] : [side]) { armCtl.ik[sd] = null; setArmPose(sd, k); } });
+      pr.appendChild(x);
+    }
+  }
   const tg = $('#exprtoggle'), OPEN_KEY = 'keshin2d.ui.exprs.v1';
   let open = false;
   try { open = localStorage.getItem(OPEN_KEY) === '1'; } catch (e) { /* 保存が使えない環境では閉じたまま */ }
-  const show = () => { xr.classList.toggle('open', open); tg.textContent = open ? '▾ ほかの表情を閉じる' : '▸ ほかの表情（' + rest.length + '）'; };
+  const show = () => { xr.classList.toggle('open', open); tg.textContent = open ? '▾ 收起更多表情' : '▸ 更多表情（' + rest.length + '）'; };
   tg.addEventListener('click', () => { open = !open; try { localStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch (e) { /* 同上 */ } show(); });
   if (!rest.length) tg.parentElement.style.display = 'none';
   show();
@@ -3717,8 +3912,8 @@ $('#obsurl').addEventListener('click', () => {
     msg.parentElement.insertBefore(box, msg);
   }
   box.value = url; box.select();
-  const tail = 'OBS の「ブラウザ」ソースの URL に貼ってください。起動した黒い窓（サーバー）は、開いたままにします。調整を変えたら、もう一度コピーして貼り直します（マイクの声の覚えは、URL には入りません）。';
-  const done = (ok) => { msg.textContent = (ok ? 'コピーしました。' : '上の文字を選んでコピーしてください。') + tail; };
+  const tail = '貼到 OBS「瀏覽器」來源的網址欄。調整改了之後要重新複製貼上（麥克風聲音校正不會存進網址）。';
+  const done = (ok) => { msg.textContent = (ok ? '已複製。' : '請選取上方文字並複製。') + tail; };
   done(false);   // 先に案内を出す（コピーの結果が返ってこない環境がある）
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => done(true), () => done(false));
 });
