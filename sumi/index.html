@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>スミ Live2D｜鏡頭驅動 2D 角色</title><meta name="description" content="用攝影機的臉和手驅動全身 2D 角色 スミ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%231c36f2%22 d=%22M0 0h32v32H0z%22/%3E%3Cpath fill=%22%23ff5a44%22 d=%22M0 32 32 6v26z%22/%3E%3C/svg%3E">
+<style>
+:root{--ink:#15142c;--co:#1c36f2;--cr:#ff5a44;--li:#d2f000;--pa:#f6f5ff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--pa);color:var(--ink);font:500 15px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%}body[data-bg=white] #bg,body[data-bg=blue] #bg,body[data-bg=green] #bg{display:none}body[data-bg=blue]{background:var(--co)}body[data-bg=green]{background:#00b140}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .4s}.ready #view{opacity:1}
+header{position:fixed;top:max(14px,env(safe-area-inset-top));left:16px;pointer-events:none}header b{display:block;font-size:30px;line-height:1;font-weight:900}header a{pointer-events:auto;display:inline-block;margin-top:8px;color:var(--ink);font-size:14px;text-underline-offset:3px}
+body[data-bg=blue] header,body[data-bg=blue] header a{color:#fff}
+#top{position:fixed;top:max(14px,env(safe-area-inset-top));right:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0;min-height:44px;padding:0 13px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--co);color:#fff}button:active{background:var(--li);color:var(--ink)}button:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:0 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center}
+.seg{display:flex}.seg button+button{margin-left:-2px}#poses{display:none;gap:8px;overflow-x:auto;max-width:100%;padding:2px;scrollbar-width:none}[data-mode=pose] #poses{display:flex}
+#tools{display:flex;gap:8px}#camtools{display:none;gap:8px}[data-mode=cam] #camtools{display:flex}
+#cam{position:fixed;left:16px;bottom:200px;width:112px;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);border:2px solid var(--ink);background:var(--ink)}#cam[hidden]{display:none}
+#status{position:fixed;left:50%;top:44%;transform:translateX(-50%);max-width:min(88vw,440px);background:var(--ink);color:#fff;padding:12px 16px;font-weight:700;text-align:center}#status[hidden]{display:none}
+#show{display:none;position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));opacity:.55}.clean #show{display:block}.clean header,.clean #top,.clean #bar,.clean #cam{display:none}
+@media(min-width:800px){#bar{flex-direction:row;justify-content:center}#cam{width:176px;bottom:84px}}
+</style></head><body data-bg="poster" data-mode="auto">
+<svg id="bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="h" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="6" cy="6" r="3.1" fill="#1c36f2"/></pattern></defs>
+<path fill="#1c36f2" d="M560 0h440v610L655 700z"/><path fill="#ff5a44" d="M0 760 455 560l120 440H0z"/><path fill="url(#h)" d="M0 180 330 60 420 420 0 560z" opacity=".5"/><path fill="#d2f000" d="M655 700 1000 610v52L640 760z"/><g stroke="#15142c" stroke-width="1.6" fill="none" opacity=".55"><path d="M500 0v1000M330 0v1000M0 292h1000"/><ellipse cx="500" cy="170" rx="150" ry="176"/><path d="M120 940 880 850"/></g></svg>
+<canvas id="view" aria-label="2D 角色"></canvas>
+<header><b>スミ</b><a href="../mmd/">看 3D 版</a></header>
+<div id="top"><div class="seg"><button data-view="full">全身</button><button data-view="half">半身</button><button data-view="face">臉</button></div></div>
+<video id="cam" playsinline muted hidden></video><div id="status" role="status" hidden></div>
+<div id="bar"><div id="poses"></div><div id="tools"><button id="hide">隱藏介面</button><button id="bgb">換背景</button></div><div id="camtools"><button id="recal">重新校正</button></div>
+<div class="seg"><button data-mode-btn="auto" aria-pressed="true">自動表演</button><button data-mode-btn="cam" aria-pressed="false">攝影機</button><button data-mode-btn="pose" aria-pressed="false">選姿勢</button></div></div>
+<button id="show">顯示介面</button><script src="sumi-v1.js"></script></body></html>
