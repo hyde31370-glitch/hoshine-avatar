@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>スミ 3D｜鏡頭驅動 MMD</title><meta name="description" content="用攝影機的臉、手、身體驅動 3D MMD 角色 スミ">
+<title>スミ 3D｜鏡頭驅動 MMD</title><meta name="description" content="自由走跑跳、空翻、跳舞的 3D 角色 スミ，也能用攝影機驅動">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%231c36f2%22 d=%22M0 0h32v32H0z%22/%3E%3Cpath fill=%22%23ff5a44%22 d=%22M0 32 32 6v26z%22/%3E%3C/svg%3E">
 <style>
 :root{--ink:#15142c;--co:#1c36f2;--cr:#ff5a44;--li:#d2f000;--pa:#f6f5ff}
@@ -25,14 +25,23 @@ button[aria-pressed=true]{background:var(--co);color:#fff}button:active{backgrou
 #tint{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light}
 #gsh{position:fixed;height:5.2vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(18,12,60,.95),rgba(18,12,60,.55) 45%,transparent);pointer-events:none}
 #scenes{display:none;gap:8px;flex-wrap:wrap;justify-content:center}.scenes #scenes{display:flex}
+#acts{display:none;gap:8px;overflow-x:auto;max-width:100%;padding:2px;scrollbar-width:none}[data-mode=free] #acts{display:flex}[data-mode=free] #bgb,[data-scene-btn=stage]{display:none}
+#acts::-webkit-scrollbar,#poses::-webkit-scrollbar,#exps::-webkit-scrollbar{display:none}
+#joy,#jump{display:none;position:fixed;bottom:calc(206px + env(safe-area-inset-bottom));touch-action:none;user-select:none;-webkit-user-select:none}[data-mode=free] #joy,[data-mode=free] #jump{display:block}
+#joy{left:18px;width:124px;height:124px;border:2px solid var(--ink);border-radius:50%;background:rgba(255,255,255,.34)}#joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--co);border:2px solid var(--ink)}#joy span{position:absolute;left:0;right:0;top:9px;text-align:center;font-size:12px;font-weight:800;pointer-events:none}
+#jump{right:18px;width:84px;height:84px;border-radius:50%;background:var(--li);font-size:20px;font-weight:900;padding:0}#jump:active{background:var(--cr)}
+.clean #joy,.clean #jump{opacity:0}.exps #joy,.exps #jump{bottom:calc(260px + env(safe-area-inset-bottom))}
+#keys{display:none}@media(min-width:800px){#bar{flex-wrap:wrap}#acts{flex-basis:100%;justify-content:center}#joy,#jump{bottom:150px}.exps #joy,.exps #jump{bottom:150px}}@media(hover:hover) and (min-width:800px){[data-mode=free] #keys{display:block;position:fixed;left:16px;top:96px;font-size:13px;line-height:1.7;font-weight:700}}
+#credit{font-size:11px;font-weight:500;color:#fff;opacity:.72;text-align:center;max-width:92vw;display:none}[data-mode=free] #credit{display:block}
 header{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
-</style></head><body data-bg="poster" data-mode="auto">
+</style></head><body data-bg="poster" data-mode="free">
 <canvas id="bgc" aria-hidden="true"></canvas>
 <canvas id="view" aria-label="3D 角色"></canvas>
 <div id="fg" aria-hidden="true"><img src="../bg/fgL.webp" alt=""><img src="../bg/fgR.webp" alt=""></div><div id="tint" aria-hidden="true"></div>
 <header><b>スミ</b><a href="../sumi/">看 Live2D 版</a></header>
 <div id="top"><div class="seg"><button data-view="full">全身</button><button data-view="half">半身</button><button data-view="face">臉</button></div></div>
 <video id="cam" playsinline muted hidden></video><div id="status" role="status" hidden></div>
-<div id="bar"><div id="scenes"></div><div id="poses"></div><div id="exps"></div><div id="tools"><button id="hide">隱藏介面</button><button id="exb" aria-pressed="false">表情</button><button id="fit">換夏日約會</button><button id="bgb">換背景</button></div><div id="camtools"><button id="recal">重新校正</button><button id="legs" aria-pressed="false">追蹤雙腳</button></div>
-<div class="seg"><button data-mode-btn="auto" aria-pressed="true">自動表演</button><button data-mode-btn="cam" aria-pressed="false">攝影機</button><button data-mode-btn="pose" aria-pressed="false">選姿勢</button></div></div>
-<button id="show">顯示介面</button><script src="mmd-v3.js?c6"></script></body></html>
+<div id="joy" aria-label="移動搖桿"><span>推到底＝跑</span><i></i></div><button id="jump">跳</button><div id="keys">WASD／方向鍵　走<br>Shift　跑<br>空白鍵　跳<br>1～9　大動作</div>
+<div id="bar"><div id="acts"></div><div id="scenes"></div><div id="poses"></div><div id="exps"></div><div id="tools"><button id="hide">隱藏介面</button><button id="exb" aria-pressed="false">表情</button><button id="fit">換夏日約會</button><button id="bgb">換背景</button></div><div id="camtools"><button id="recal">重新校正</button><button id="legs" aria-pressed="true">追蹤雙腳</button></div>
+<div class="seg"><button data-mode-btn="free" aria-pressed="true">自由活動</button><button data-mode-btn="cam" aria-pressed="false">攝影機</button><button data-mode-btn="pose" aria-pressed="false">選姿勢</button></div><div id="credit">動作資料：mocap.cs.cmu.edu（NSF EIA-0196217）</div></div>
+<button id="show">顯示介面</button><script src="mmd-v3.js?c7"></script></body></html>
