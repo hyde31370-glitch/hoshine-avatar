@@ -19,13 +19,20 @@ button[aria-pressed=true]{background:var(--co);color:#fff}button:active{backgrou
 #status{position:fixed;left:50%;top:44%;transform:translateX(-50%);max-width:min(88vw,440px);background:var(--ink);color:#fff;padding:12px 16px;font-weight:700;text-align:center}#status[hidden]{display:none}
 #show{display:none;position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));opacity:.55}.clean #show{display:block}.clean header,.clean #top,.clean #bar,.clean #cam{display:none}
 @media(min-width:800px){#bar{flex-direction:row;justify-content:center}#cam{width:176px;bottom:84px}}
+#bgc{position:fixed;inset:0;width:100%;height:100%}#bgc[hidden]{display:none}
+#fg{position:fixed;inset:0;pointer-events:none;filter:blur(2.2px) brightness(.62) saturate(.9);transform-origin:50% 60%;will-change:transform}#fg[hidden]{display:none}#fg img{position:absolute;bottom:-3vmax;height:min(34vh,42vmax)}#fg img:first-child{left:-4vmax}#fg img:last-child{right:-4vmax}
+@media(max-aspect-ratio:1/1){#fg img{height:21vh;bottom:-2vh}#fg img:first-child{left:-11vw}#fg img:last-child{right:-13vw}}
+#tint{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light}
+#gsh{position:fixed;height:5.2vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(18,12,60,.95),rgba(18,12,60,.55) 45%,transparent);pointer-events:none}
+#scenes{display:none;gap:8px;flex-wrap:wrap;justify-content:center}.scenes #scenes{display:flex}
+header{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
 </style></head><body data-bg="poster" data-mode="auto">
-<svg id="bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="h" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="6" cy="6" r="3.1" fill="#1c36f2"/></pattern></defs>
-<path fill="#1c36f2" d="M560 0h440v610L655 700z"/><path fill="#ff5a44" d="M0 760 455 560l120 440H0z"/><path fill="url(#h)" d="M0 180 330 60 420 420 0 560z" opacity=".5"/><path fill="#d2f000" d="M655 700 1000 610v52L640 760z"/><g stroke="#15142c" stroke-width="1.6" fill="none" opacity=".55"><path d="M500 0v1000M330 0v1000M0 292h1000"/><ellipse cx="500" cy="170" rx="150" ry="176"/><path d="M120 940 880 850"/></g></svg>
+<canvas id="bgc" aria-hidden="true"></canvas>
 <canvas id="view" aria-label="3D 角色"></canvas>
+<div id="fg" aria-hidden="true"><img src="../bg/fgL.webp" alt=""><img src="../bg/fgR.webp" alt=""></div><div id="tint" aria-hidden="true"></div>
 <header><b>スミ</b><a href="../sumi/">看 Live2D 版</a></header>
 <div id="top"><div class="seg"><button data-view="full">全身</button><button data-view="half">半身</button><button data-view="face">臉</button></div></div>
 <video id="cam" playsinline muted hidden></video><div id="status" role="status" hidden></div>
-<div id="bar"><div id="poses"></div><div id="tools"><button id="hide">隱藏介面</button><button id="fit">換 CanCam 街頭</button><button id="bgb">換背景</button></div><div id="camtools"><button id="recal">重新校正</button><button id="legs" aria-pressed="false">追蹤雙腳</button></div>
+<div id="bar"><div id="scenes"></div><div id="poses"></div><div id="tools"><button id="hide">隱藏介面</button><button id="fit">換潑漆街頭</button><button id="bgb">換背景</button></div><div id="camtools"><button id="recal">重新校正</button><button id="legs" aria-pressed="false">追蹤雙腳</button></div>
 <div class="seg"><button data-mode-btn="auto" aria-pressed="true">自動表演</button><button data-mode-btn="cam" aria-pressed="false">攝影機</button><button data-mode-btn="pose" aria-pressed="false">選姿勢</button></div></div>
-<button id="show">顯示介面</button><script src="mmd-v2.js"></script></body></html>
+<button id="show">顯示介面</button><script src="mmd-v3.js"></script></body></html>
