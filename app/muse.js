@@ -1,0 +1,21 @@
+// 交給 Muse：把口語需求補成完整需求 → 本人看過 → 送進 Muse
+const { ipcRenderer: ipc } = require('electron'), $ = i => document.getElementById(i);
+const RULE = `你是需求整理員。使用者會用很口語、很短、甚至講不完整的話交代一件事，你要改寫成一份可以直接交給 Muse（能上網、操作網頁、寫文件、生成圖片和影片的 AI 代理）執行的完整需求。
+規則：
+- 忠於原意。使用者講過的條件一個都不能少，也不能改掉。不要把任務變大。
+- 缺的部分用最合理的預設補上，每一項補充都要列進 added，用一句短話寫。不可以捏造人名、數字、檔名、網址或使用者沒講過的個人資料；這類東西不知道就寫進 ask。
+- 只有「不知道就會整個做錯」的事才寫進 ask，最多一題；其他自己補。沒有就給空字串。
+- 需求用繁體中文，依任務大小決定長短，簡單的事三五行就好。視需要分成：目標、要做的事（照順序）、條件與不要的、交付方式、怎樣算完成。生成圖片或影片時，把主體、動作、場景、鏡頭、光線、風格、比例、長度寫具體，不用空泛形容詞，也不要寫既有角色或在世藝術家的名字。查資料時要求附來源連結，查不到就說查不到。
+- 最後一行固定寫：「要花錢、寄信、發文、刪東西或送出表單之前，先停下來問我。」
+- 密碼、證件號碼、卡號、金鑰一律拿掉，並在 added 註明拿掉了什麼。
+- summary 用一句口語的話說明這份需求要 Muse 做什麼，30 字內。`;
+const SCH = { type: 'OBJECT', properties: { title: { type: 'STRING' }, brief: { type: 'STRING' }, added: { type: 'ARRAY', items: { type: 'STRING' } }, ask: { type: 'STRING' }, summary: { type: 'STRING' } }, required: ['title', 'brief', 'added', 'ask', 'summary'] };
+let D = null, busy = false; const note = t => $('mn').textContent = t;
+async function write(task, change, ctx) { const { key, base } = await ipc.invoke('key'); const old = D && change ? `\n\n目前的版本：\n${$('mb').value}\n\n使用者要改的地方：${change}` : '';
+  if (key) for (const m of ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite']) { try { const r = await fetch(`${(base || 'https://generativelanguage.googleapis.com').replace(/^ws/, 'http')}/v1beta/models/${m}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: RULE }] }, contents: [{ role: 'user', parts: [{ text: `今天是 ${new Date().toLocaleDateString('zh-TW')}。${ctx ? '\n前面聊到的內容（只當參考，不相關就忽略）：\n' + ctx : ''}\n\n使用者的需求：\n${task}${old}` }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: SCH, temperature: .4 } }) }); if (!r.ok) continue; const j = JSON.parse((((await r.json()).candidates || [])[0].content.parts || []).filter(p => !p.thought).map(p => p.text || '').join('')); if (j.brief && j.brief.trim()) return { ...j, added: (j.added || []).filter(x => typeof x === 'string').slice(0, 8) } } catch (e) { } }
+  return { title: '', brief: (D && change ? $('mb').value + '\n\n修改：' + change : task) + '\n\n要花錢、寄信、發文、刪東西或送出表單之前，先停下來問我。', added: [], ask: '', summary: task.slice(0, 30), raw: true } }
+async function draft(task, change, ctx) { task = String(task || '').trim().slice(0, 4000); if (!task && !change) return null; if (busy) return null; busy = true; note('整理中…'); $('mgo').disabled = true; try { const j = await write(task || (D ? D.task : ''), change, ctx); D = { ...j, task: task || (D ? D.task : '') }; $('mb').value = j.brief.trim(); $('md').hidden = false; const L = $('ma'); L.innerHTML = ''; j.added.forEach(x => { const i = document.createElement('li'); i.textContent = x; L.append(i) }); $('mah').hidden = !j.added.length; $('mq').textContent = j.ask ? '想先確認：' + j.ask : ''; note(j.raw ? '現在連不上 Google，先用你的原話，可以自己改' : '看過再送出，內容可以直接改'); ipc.send('panelshow'); $('md').scrollIntoView({ block: 'nearest' }); return D } finally { busy = false; $('mgo').disabled = false } }
+async function go() { const t = $('mb').value.trim(); if (!D || !t) return 'none'; if (busy) return 'busy'; busy = true; $('msend').disabled = true; note('打開 Muse…'); try { const r = await ipc.invoke('muse', t); note({ sent: '已送出，Muse 開始做了', login: '先在跳出的視窗登入 Muse，登入好再按一次送出', full: 'Muse 的輸入框裡還有別的字，清掉再送', unsure: '字已經填好，但不確定有沒有送出，請看一下 Muse 視窗' }[r] || 'Muse 打不開，可以改用「用我的瀏覽器開」'); if (r === 'sent') { drop(true) } return r } finally { busy = false; $('msend').disabled = false } }
+function drop(k) { D = null; $('md').hidden = true; if (!k) note('') }
+function ui() { const make = async () => { const t = $('mt').value.trim(); if (t && await draft(t)) $('mt').value = '' }; $('mgo').onclick = make; $('mt').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); make() } }); $('msend').onclick = go; $('mno').onclick = () => drop(); $('mopen').onclick = () => ipc.send('museshow'); $('mweb').onclick = async () => { await navigator.clipboard.writeText($('mb').value).catch(() => { }); ipc.send('open', 'https://muse.ai/'); note('需求已複製，到 Muse 的輸入框按 Ctrl+V 貼上') } }
+module.exports = { draft, go, drop, ui, note, has: () => !!D };
