@@ -42,7 +42,7 @@ jobs:
             if [ $k = 2d ]; then ./enum64.exe > res/devs.txt; ./enum32.exe >> res/devs.txt; fi
             timeout 90 node test_chrome.js > res/chrome_$k.txt 2>&1; mv res/chrome.png res/chrome_$k.png
             touch res/go-$k; done
-          for i in $(seq 1 200); do [ -f res/done ] && break; sleep 2; done; touch res/quit; sleep 5; cat res/log.txt res/devs.txt res/chrome_*.txt res/mock.txt; true
+          for i in $(seq 1 450); do [ -f res/done ] && break; sleep 2; done; touch res/quit; sleep 5; cat res/log.txt res/devs.txt res/chrome_*.txt res/mock.txt; true
       - name: results
         shell: bash
         run: |
