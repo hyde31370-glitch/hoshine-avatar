@@ -1,0 +1,1 @@
+const e=document.getElementById('e');e.addEventListener('keydown',k=>{if(k.key==='Enter'&&!k.shiftKey){k.preventDefault();const t=e.innerText;e.innerHTML='<p><br></p>';document.getElementById('l').innerText+=' ME:'+t;fetch('http://127.0.0.1:8990/musein',{method:'POST',body:'PANEL:'+t})}})
