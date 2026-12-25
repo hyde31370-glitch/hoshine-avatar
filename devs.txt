@@ -1,0 +1,4 @@
+64-bit enum hr=0
+  Sumi Camera bind=0
+32-bit enum hr=0
+  Sumi Camera bind=0

@@ -1,0 +1,31 @@
+
+reg [{"a":"x64","ok":true,"m":"hr 00000000\r\n"},{"a":"x86","ok":true,"m":"hr 00000000\r\n"}]
+LOCAL TTS 86036
+SAY jaw 0.759628188513202 
+AI [2,"已連線，可以打字","內建資料比白雪公主早十一年的動畫長片 美國國會圖書館阿基米德王子歷險記\nスミ嗨，你來啦，今天過得怎麼樣？"]
+AI out [true,true,"開心",true]
+CHAIN {"stage":"room","places":["床","書桌","窗邊","植物","書櫃","房門"],"seats":["床"],"sit":"","busy":false,"id":2,"done":2,"fail":[],"n":4,"ball":true,"stay":false} [["sit","ok",5.8],["gest","ok",3.2],["kickball","ok",9],["gest","ok",2.8]]
+FIGHT {"stage":"roof","places":["長凳","木箱","販賣機","喇叭","貨櫃","滑板台","圍欄"],"seats":["長凳","木箱"],"sit":"長凳","busy":false,"id":3,"done":3,"fail":[],"n":2,"ball":true,"stay":false} [["fight","ok",11.6],["sit","ok",7.4]]
+LOOK [1,"險記\nスミ嗨，你來啦，今天過得怎麼樣？\n你劇本一\nスミ嗨，你來啦，今天過得怎麼樣？\n你劇本二\nスミ嗨，你來啦，今天過得怎麼樣？\n你劇本三\nスミ嗨，你來啦，今天過得怎麼樣？\n你劇本五\nスミ嗨，你來啦，今天過得怎麼樣？\n剛上網查的霧中的刺蝟 維基百科：天水圍的夜與霧Wikipedia：Hedgehog in the Fog",4]
+TALE [1,"沒人回，她先講內建的知識；你一開口就換 AI 接手","。沒人教它棋盤，它自己長了一個。\nスミ更狠的是，把裡面某一格的狀態硬改掉，它下一步就照改過的棋盤走。表示那個棋盤不是裝飾，它真的在用。\nスミ後來又有人發現，它記的不是黑跟白，是「我的」和「對方的」。換個問法，原本很難讀的東西突然變得很清楚。"]
+RECALL [["內建資料","比白雪公主早十一年的動畫長片",357,2],["剛上網查的","霧中的刺蝟",3370,2],["內建資料","只會背棋譜的 AI，腦袋裡長出了棋盤",364,2]]
+WEB 可以上網查：維基、論文、新聞、AI
+BACKAI 已連線，可以打字
+QUIET 先安靜。跟她講話，她就回來
+EYE [5,true,"先安靜。跟她講話，她就回來"]
+O W1225 17:03:26.648000 1880752 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+O I1225 17:03:30.696000 1880752 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL
+O W1225 17:03:30.697000 1880752 gl_context.cc:1060] OpenGL error checking is disabled
+O Graph successfully started running.
+O I1225 17:03:33.781000 1880752 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL
+O W1225 17:03:33.781000 1880752 gl_context.cc:1060] OpenGL error checking is disabled
+O Graph successfully started running.
+O I1225 17:03:37.823000 1880752 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL
+O W1225 17:03:37.823000 1880752 gl_context.cc:1060] OpenGL error checking is disabled
+O Graph successfully started running.
+O INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+CAM ["cam",""]
+stats {"frames":1037,"sent":1037,"ms":405.1785992949769,"err":"","acts":5,"chain":2,"look":1,"tale":1,"eye":5}
+PET mode free
+PET [true,{"x":0,"y":0,"width":1024,"height":720},true] [true,false,0]
+BACK 3d room

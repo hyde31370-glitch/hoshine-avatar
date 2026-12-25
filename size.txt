@@ -1,0 +1,1 @@
+-rwxr-xr-x 1 runneradmin 197121 203748375 Dec 25 16:47 ../app/dist/SumiCamera-Setup.exe
