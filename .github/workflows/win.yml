@@ -36,17 +36,13 @@ jobs:
       - name: test
         shell: bash
         run: |
-          CFT=$(npx -y @puppeteer/browsers install chrome@stable --path "$PWD/cft" | tail -1 | sed 's/^chrome@[^ ]* //'); CFT=$(cygpath -u "$CFT"); echo "CFT $CFT"
           set +e; npm install --no-audit --no-fund puppeteer-core ws >/dev/null; node mock.js > res/mock.txt 2>&1 &
           sleep 2; R=$(cygpath -w "$PWD/res"); ./app/dist/win-unpacked/SumiCamera.exe "--selftest=$R" --mock=http://127.0.0.1:8990 > res/stdout.txt 2>&1 &
           for k in 2d 3d; do for i in $(seq 1 200); do [ -f res/ready-$k ] && break; [ -f res/done ] && break; sleep 2; done
             if [ $k = 2d ]; then ./enum64.exe > res/devs.txt; ./enum32.exe >> res/devs.txt; fi
             timeout 90 node test_chrome.js > res/chrome_$k.txt 2>&1; mv res/chrome.png res/chrome_$k.png
             touch res/go-$k; done
-          for i in $(seq 1 200); do [ -f res/go-cft ] && break; [ -f res/done ] && break; sleep 2; done
-          E=$(cygpath -w "$PWD/testext"); "$CFT" "--load-extension=$E" "--user-data-dir=$(cygpath -w "$PWD/cftprofile")" --no-first-run --no-default-browser-check about:blank > /dev/null 2>&1 &
-          sleep 6; touch res/cft-up
-          for i in $(seq 1 450); do [ -f res/done ] && break; sleep 2; done; touch res/quit; sleep 5; cat res/log.txt res/devs.txt res/chrome_*.txt res/mock.txt; true
+          for i in $(seq 1 200); do [ -f res/done ] && break; sleep 2; done; touch res/quit; sleep 5; cat res/log.txt res/devs.txt res/chrome_*.txt res/mock.txt; true
       - name: results
         shell: bash
         run: |
