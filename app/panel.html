@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>スミ控制面板</title><style>
+:root{--ink:#15142c;--co:#1c36f2;--cr:#ff5a44;--li:#d2f000;--pa:#f6f5ff}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--pa);color:var(--ink);font:500 15px/1.45 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif;user-select:none}
+body{display:grid;grid-template-columns:minmax(360px,5fr) minmax(360px,6fr)}#l{padding:18px 0 18px 18px;overflow-y:auto}#r{padding:18px;overflow-y:auto}
+button,select{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap;border-radius:0}button[aria-pressed=true]{background:var(--co);color:#fff}button:hover{box-shadow:inset 0 -4px 0 var(--li)}button:active{background:var(--li);color:var(--ink)}:focus-visible{outline:3px solid var(--cr);outline-offset:2px}button:disabled{opacity:.4;cursor:default;box-shadow:none}
+#pv{position:relative;background:var(--ink);aspect-ratio:16/9;border:2px solid var(--ink);overflow:hidden}#pv video{width:100%;height:100%;display:block;object-fit:contain;cursor:grab}#pv video:active{cursor:grabbing}#msg{position:absolute;left:12px;bottom:12px;right:12px;background:var(--ink);color:#fff;padding:8px 12px;font-weight:700}#msg:empty{display:none}
+#cam{display:flex;align-items:center;gap:14px;padding:14px;border:2px solid var(--ink);border-top:0;background:#fff}#on{min-height:52px;font-size:17px;padding:0 18px;background:var(--li)}#on[aria-pressed=true]{background:var(--cr);color:#fff}#cs{font-weight:700}#cs small{display:block;font-weight:500;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}section{margin:0 0 18px}h2{font-size:15px;font-weight:900;margin:0 0 7px}#l section{margin:18px 0 0}.b2 button{min-height:46px;font-size:16px;flex:1}
+.pk{display:inline-flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700}.pk input{width:46px;height:30px;padding:0;border:2px solid var(--ink);background:none;cursor:pointer}.sw i{display:inline-block;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);margin-right:7px;vertical-align:-3px}
+#joy{width:118px;height:118px;border:2px solid var(--ink);border-radius:50%;background:#fff;position:relative;touch-action:none;flex:none}#joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--co);border:2px solid var(--ink)}#mv{display:flex;gap:16px;align-items:center}#mv button{min-height:46px}
+p{margin:6px 0 0;font-size:13px}[hidden]{display:none!important}select{max-width:100%}
+@media(max-width:900px){body{grid-template-columns:1fr;overflow-y:auto;height:auto}#l{padding-right:18px}#l,#r{overflow:visible}}
+</style></head><body>
+<div id="l"><div id="pv"><video id="v" muted autoplay playsinline></video><div id="msg">載入角色…</div></div>
+<div id="cam"><button id="on" aria-pressed="false">開啟虛擬攝影機</button><div id="cs">還沒開啟</div></div>
+<section><h2>角色</h2><div class="row b2"><button data-k="2d">2D</button><button data-k="3d">3D</button></div></section>
+<section><h2>怎麼動</h2><div class="row b2" id="modes"></div></section>
+<section id="cs2" hidden><h2>你的鏡頭</h2><div class="row"><select id="dev"></select><button id="recal">重新校正</button></div><p>通訊軟體的相機請選 Sumi Camera，這裡選真的鏡頭。</p></section>
+<section><h2>取景</h2><div class="row" id="views"></div><p>在上面的畫面拖曳可以移動或轉鏡頭，滾輪可以拉近。</p></section>
+<section id="mvs" hidden><h2>移動</h2><div id="mv"><div id="joy" aria-label="移動搖桿"><i></i></div><div class="row"><button data-h="jump">跳</button><span class="row" id="wp"><button data-h="w_sword">斬擊</button><button data-h="w_shot">子彈（按住）</button><button data-h="w_beam">光束（按住）</button><button data-h="w_away">收起武器</button></span></div></div></section>
+<section><h2>畫面視窗</h2><div class="row"><button id="sh">顯示乾淨畫面</button></div><p>給 OBS 抓的視窗，名稱是「スミ畫面」。關掉也不影響虛擬攝影機。</p></section></div>
+<div id="r"><section id="s_exps"><h2>表情</h2><div class="row" id="exps"></div></section><section id="s_poses"><h2>姿勢</h2><div class="row" id="poses"></div></section><section id="s_acts"><h2>動作</h2><div class="row" id="acts"></div></section><div id="looks"></div><section id="s_scenes"><h2>背景</h2><div class="row" id="scenes"></div></section><section id="s_stages"><h2>場地</h2><div class="row" id="stages"></div></section></div>
+<script src="panel.js"></script></body></html>
