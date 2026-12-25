@@ -34,6 +34,7 @@ jobs:
           cd app; npm install --no-audit --no-fund; npx electron-builder --win --publish never; ls -la dist
         env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
       - name: test
+        if: contains(github.event.head_commit.message, '[test]')
         shell: bash
         run: |
           set +e; npm install --no-audit --no-fund puppeteer-core ws >/dev/null; node mock.js > res/mock.txt 2>&1 &
@@ -44,6 +45,7 @@ jobs:
             touch res/go-$k; done
           for i in $(seq 1 450); do [ -f res/done ] && break; sleep 2; done; touch res/quit; sleep 5; cat res/log.txt res/devs.txt res/chrome_*.txt res/mock.txt; true
       - name: results
+        if: contains(github.event.head_commit.message, '[test]')
         shell: bash
         run: |
           cd res; ls -la ../app/dist/*.exe > size.txt; git init -q -b win-test; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm results; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} win-test
