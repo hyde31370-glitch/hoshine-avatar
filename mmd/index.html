@@ -35,6 +35,13 @@ body:not(.ready) #bgc,body:not(.ready) #fg,body:not(.ready) #tint{opacity:0}#act
 #keys{display:none}@media(min-width:800px){#bar{flex-wrap:wrap}#acts{flex-basis:100%}#joy,#jump{bottom:150px}.exps #joy,.exps #jump{bottom:150px}}@media(hover:hover) and (min-width:800px){[data-mode=free] #keys{display:block;position:fixed;left:16px;top:96px;font-size:13px;line-height:1.7;font-weight:700}}
 #credit{font-size:11px;font-weight:500;color:#fff;opacity:.72;text-align:center;max-width:92vw;display:none}[data-mode=free] #credit{display:block}
 [data-stage=room][data-mode=free] #keys{color:#fff}[data-stage=white][data-mode=free] #credit{color:var(--ink)}.exps.scenes #joy,.exps.scenes #jump{bottom:calc(314px + env(safe-area-inset-bottom))}
+#looks{display:none;flex-direction:column;gap:6px;width:100%;max-width:760px;background:rgba(255,255,255,.90);border:2px solid var(--ink);padding:8px 0}.looks #looks{display:flex}
+.crow{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 10px}.crow::-webkit-scrollbar{display:none}.crow span{flex:none;font-weight:900;font-size:13px;position:sticky;left:-10px;background:#fff;padding:8px 6px 8px 0;margin-right:2px;z-index:1}
+.sw{flex:none;min-height:40px;padding:0 10px;font-size:14px;display:flex;align-items:center;gap:7px}.sw i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink)}
+.pk{flex:none;display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:700;gap:1px}.pk input{width:44px;height:28px;padding:0;border:2px solid var(--ink);background:none;border-radius:0}
+#weap,#wk{display:none}[data-fit="2"][data-mode=free] #weap{display:block}[data-fit="2"] #wk{display:inline}#weap{position:fixed;right:18px;bottom:calc(206px + env(safe-area-inset-bottom));width:0;height:0;touch-action:none}#weap button{position:absolute;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;font-size:15px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#fff}#weap button:active{background:var(--cr);color:#fff}
+#w_sword{right:94px;bottom:0}#w_shot{right:78px;bottom:72px}#w_beam{right:4px;bottom:96px}#weap #w_away{right:12px;bottom:170px;width:48px;height:48px;font-size:13px;background:rgba(255,255,255,.7)}
+.looks #joy,.looks #jump,.looks #weap,.clean #weap{display:none!important}.exps #weap,.scenes #weap{bottom:calc(260px + env(safe-area-inset-bottom))}@media(min-width:800px){#weap,.exps #weap{bottom:150px}}
 header{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
 </style></head><body data-bg="poster" data-mode="free">
 <canvas id="bgc" aria-hidden="true"></canvas>
@@ -43,7 +50,7 @@ header{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
 <header><b>スミ</b><a href="../sumi/">看 Live2D 版</a></header>
 <div id="top"><div class="seg"><button data-view="full">全身</button><button data-view="half">半身</button><button data-view="face">臉</button></div></div>
 <video id="cam" playsinline muted hidden></video><div id="status" role="status" hidden></div>
-<div id="joy" aria-label="移動搖桿"><span>推到底＝跑</span><i></i></div><button id="jump">跳</button><div id="keys">WASD／方向鍵　走<br>Shift　跑<br>空白鍵　跳<br>1～9　大動作</div>
-<div id="bar"><div id="acts"></div><div id="stages"></div><div id="scenes"></div><div id="poses"></div><div id="exps"></div><div id="tools"><button id="hide">隱藏介面</button><button id="exb" aria-pressed="false">表情</button><button id="fit">換夏日約會</button><button id="bgb">換背景</button></div><div id="camtools"><button id="recal">重新校正</button><button id="legs" aria-pressed="true">追蹤雙腳</button></div>
+<div id="joy" aria-label="移動搖桿"><span>推到底＝跑</span><i></i></div><div id="weap"><button id="w_sword">斬擊</button><button id="w_shot">子彈</button><button id="w_beam">光束</button><button id="w_away">收起</button></div><button id="jump">跳</button><div id="keys">WASD／方向鍵　走<br>Shift　跑<br>空白鍵　跳<br>1～9　大動作<span id="wk"><br>J 子彈　K 光束<br>L 斬擊　H 收起</span></div>
+<div id="bar"><div id="looks"></div><div id="acts"></div><div id="stages"></div><div id="scenes"></div><div id="poses"></div><div id="exps"></div><div id="tools"><button id="hide">隱藏介面</button><button id="exb" aria-pressed="false">表情</button><button id="lkb" aria-pressed="false">造型</button><button id="bgb">換背景</button></div><div id="camtools"><button id="recal">重新校正</button><button id="legs" aria-pressed="true">追蹤雙腳</button></div>
 <div class="seg"><button data-mode-btn="free" aria-pressed="true">自由活動</button><button data-mode-btn="cam" aria-pressed="false">攝影機</button><button data-mode-btn="pose" aria-pressed="false">選姿勢</button></div><div id="credit">動作資料：mocap.cs.cmu.edu（NSF EIA-0196217）</div></div>
-<button id="show">顯示介面</button><script src="mmd-v3.js?c9"></script></body></html>
+<button id="show">顯示介面</button><script src="mmd-v3.js?c10"></script></body></html>
