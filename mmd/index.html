@@ -5,7 +5,7 @@
 <style>
 :root{--ink:#15142c;--co:#1c36f2;--cr:#ff5a44;--li:#d2f000;--pa:#f6f5ff}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--pa);color:var(--ink);font:500 15px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-#bg{position:fixed;inset:0;width:100%;height:100%}body[data-bg=white] #bg,body[data-bg=blue] #bg,body[data-bg=green] #bg{display:none}body[data-bg=blue]{background:var(--co)}body[data-bg=green]{background:#00b140}
+#bg{position:fixed;inset:0;width:100%;height:100%}html:has(body.pet),body.pet{background:transparent!important}body.pet #bg,body.pet #gsh{display:none!important}body[data-bg=white] #bg,body[data-bg=blue] #bg,body[data-bg=green] #bg{display:none}body[data-bg=blue]{background:var(--co)}body[data-bg=green]{background:#00b140}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .4s}.ready #view{opacity:1}
 header{position:fixed;top:max(14px,env(safe-area-inset-top));left:16px;pointer-events:none}header b{display:block;font-size:30px;line-height:1;font-weight:900}header a{pointer-events:auto;display:inline-block;margin-top:8px;color:var(--ink);font-size:14px;text-underline-offset:3px}
 body[data-bg=blue] header,body[data-bg=blue] header a{color:#fff}
@@ -53,4 +53,4 @@ header{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
 <div id="joy" aria-label="移動搖桿"><span>推到底＝跑</span><i></i></div><div id="weap"><button id="w_sword">斬擊</button><button id="w_shot">子彈</button><button id="w_beam">光束</button><button id="w_away">收起</button></div><button id="jump">跳</button><div id="keys">WASD／方向鍵　走<br>Shift　跑<br>空白鍵　跳<br>1～9　大動作<span id="wk"><br>J 子彈　K 光束<br>L 斬擊　H 收起</span></div>
 <div id="bar"><div id="looks"></div><div id="acts"></div><div id="stages"></div><div id="scenes"></div><div id="poses"></div><div id="exps"></div><div id="tools"><button id="hide">隱藏介面</button><button id="exb" aria-pressed="false">表情</button><button id="lkb" aria-pressed="false">造型</button><button id="bgb">換背景</button></div><div id="camtools"><button id="recal">重新校正</button><button id="legs" aria-pressed="true">追蹤雙腳</button></div>
 <div class="seg"><button data-mode-btn="free" aria-pressed="true">自由活動</button><button data-mode-btn="cam" aria-pressed="false">攝影機</button><button data-mode-btn="pose" aria-pressed="false">選姿勢</button></div><div id="credit">動作資料：mocap.cs.cmu.edu（NSF EIA-0196217）</div></div>
-<button id="show">顯示介面</button><script src="mmd-v3.js?c13"></script></body></html>
+<button id="show">顯示介面</button><script src="mmd-v3.js?c14"></script></body></html>
